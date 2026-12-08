@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Vector Dial" />
+  <title>Vector Dial // 方位角檢核器</title>
+  <link id="apple-touch-icon" rel="apple-touch-icon" />
+  <link id="pwa-manifest" rel="manifest" />
+  <style>
+    /* =========================================================================
+       1. Brand Proportional Color System & Clean White Canvas (Offline CSS)
+       Canvas: Pure White (#FFFFFF) & Soft Off-White (#F7F7FA)
+       Brand Spectrum: Deep Plum #23143E (45%) | Royal Purple #5A329E (25%)
+                       Soft Lavender #A385E0 (20%) | Emerald Green #129A58 (10%)
+       ========================================================================= */
+    :root {
+      --bg-base: #F7F7FA;
+      --bg-card: #FFFFFF;
+      --bg-card-inner: #F2F1F8;
+      --border-subtle: #E2E1EC;
+      --text-main: #23143E;
+      --text-muted: #645B78;
+      --plum-deep: #23143E;
+      --purple-royal: #5A329E;
+      --lavender-soft: #A385E0;
+      --emerald-accent: #129A58;
+      --amber-carrier: #D97706;
+      --cyan-vector: #0284C7;
+      --green: #129A58;
+      --yellow: #EAB308;
+      --red: #DC2626;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input[type="number"] {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(163, 133, 224, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(18, 154, 88, 0.07) 0%, transparent 40%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", "PingFang TC", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Header + 4-Segment Proportional Brand Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 10px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--plum-deep);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    /* 4-Segment Brand Proportional Bar: 45% Deep Plum | 25% Royal Purple | 20% Lavender | 10% Emerald */
+    .brand-spectrum-bar {
+      display: flex;
+      width: 100%;
+      height: 4px;
+      overflow: hidden;
+    }
+    .seg-plum { width: 45%; background-color: var(--plum-deep); }
+    .seg-royal { width: 25%; background-color: var(--purple-royal); }
+    .seg-lavender { width: 20%; background-color: var(--lavender-soft); }
+    .seg-emerald { width: 10%; background-color: var(--emerald-accent); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-pill {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      color: var(--plum-deep);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.96);
+    }
+
+    .btn-pill.accent {
+      border-color: rgba(90, 50, 158, 0.35);
+      color: var(--purple-royal);
+      background: rgba(163, 133, 224, 0.16);
+    }
+
+    .btn-pill.sim-active {
+      background: var(--plum-deep);
+      color: #FFFFFF;
+      border-color: var(--plum-deep);
+      box-shadow: 0 3px 10px rgba(35, 20, 62, 0.25);
+    }
+
+    /* Adaptive Layout: Portrait Single Column / Desktop Dual-Pane */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .left-pane, .right-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      body:not(.sim-landscape) .container {
+        max-width: 1150px;
+        display: grid;
+        grid-template-columns: 500px 1fr;
+        align-items: start;
+        gap: 22px;
+        padding-top: 22px;
+      }
+      body:not(.sim-landscape) .left-pane {
+        position: sticky;
+        top: 76px;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(35, 20, 62, 0.05);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Mode Selector */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-btn {
+      background: var(--bg-card-inner);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .mode-btn .m-main {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--plum-deep);
+    }
+
+    .mode-btn .m-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .mode-btn.active {
+      background: var(--plum-deep);
+      border-color: var(--plum-deep);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(35, 20, 62, 0.22);
+    }
+
+    .mode-btn.active .m-main {
+      color: #FFFFFF;
+    }
+
+    .mode-btn.active .m-sub {
+      color: #D8CCF2;
+    }
+
+    .landscape-mode-card {
+      display: none;
+    }
+
+    /* Three-Bulb Traffic Light Status Card */
+    .status-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-width: 1.5px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .traffic-box {
+      display: flex;
+      gap: 7px;
+      background: var(--plum-deep);
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid #382361;
+      flex-shrink: 0;
+    }
+
+    .bulb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #423163;
+      transition: all 0.2s ease;
+    }
+
+    .bulb.red.on {
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red), 0 0 20px rgba(220, 38, 38, 0.65);
+    }
+
+    .bulb.yellow.on {
+      background: var(--yellow);
+      box-shadow: 0 0 10px var(--yellow), 0 0 20px rgba(234, 179, 8, 0.65);
+    }
+
+    .bulb.green.on {
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green), 0 0 20px rgba(18, 154, 88, 0.65);
+    }
+
+    .status-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .status-title {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+
+    /* Interactive SVG Vector Dial */
+    .radar-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 440px;
+      margin: 0 auto;
+      touch-action: none;
+    }
+
+    svg#radarSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .hud-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--plum-deep);
+      border: 1.5px solid var(--lavender-soft);
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 8px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      box-shadow: 0 4px 12px rgba(35, 20, 62, 0.25);
+      z-index: 5;
+    }
+
+    .hud-badge.visible {
+      opacity: 1;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    /* Sliders, Direct Numeric Inputs & Stepper Controls */
+    .ctrl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--plum-deep);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ctrl-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .num-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 2px 8px 2px 4px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .num-input-wrap.purple:focus-within {
+      border-color: var(--purple-royal);
+      box-shadow: 0 0 0 2.5px rgba(90, 50, 158, 0.18);
+    }
+
+    .num-input-wrap.cyan:focus-within {
+      border-color: var(--cyan-vector);
+      box-shadow: 0 0 0 2.5px rgba(2, 132, 199, 0.18);
+    }
+
+    .num-input-wrap.amber:focus-within {
+      border-color: var(--amber-carrier);
+      box-shadow: 0 0 0 2.5px rgba(217, 119, 6, 0.18);
+    }
+
+    .deg-input {
+      width: 62px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 19px;
+      font-weight: 800;
+      text-align: right;
+      padding: 3px 2px;
+      -moz-appearance: textfield;
+    }
+
+    .deg-input::-webkit-outer-spin-button,
+    .deg-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .deg-unit {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      margin-left: 1px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E4DFF2;
+      outline: none;
+      margin: 8px 0 12px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3.5px solid var(--purple-royal);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(35, 20, 62, 0.25);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .step-btn {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      color: var(--plum-deep);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .step-btn:active {
+      background: #E4DFF2;
+      transform: scale(0.97);
+    }
+
+    /* Telemetry & Protocol Details */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tele-box {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .tele-k {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tele-v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--plum-deep);
+      margin-top: 2px;
+    }
+
+    .zone-list {
+      background: var(--bg-card-inner);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .zone-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      color: var(--plum-deep);
+    }
+
+    .protocol-box {
+      background: #F4F2FA;
+      border-left: 3.5px solid var(--purple-royal);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--plum-deep);
+      line-height: 1.55;
+    }
+
+    /* Install App Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 20, 62, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(35, 20, 62, 0.22);
+    }
+
+    /* =========================================================================
+       2. REAL MOBILE LANDSCAPE & SIMULATED LANDSCAPE PREVIEW (body.sim-landscape)
+       - Left Column (45%): Top Traffic Light Card + Bottom Auto-Scaled Dial
+       - Right Column (55%): Compact Mode 1/2/3 + 3 Parameter Cards
+       - Bottom Details (#detailsSection) & Legend Bar omitted
+       ========================================================================= */
+    body.sim-landscape {
+      background-color: #E7E4F0;
+      padding-bottom: 16px;
+    }
+
+    body.sim-landscape .sim-frame-wrap {
+      max-width: 844px;
+      height: 390px;
+      margin: 14px auto;
+      background-color: var(--bg-base);
+      border: 2.5px solid var(--plum-deep);
+      border-radius: 26px;
+      box-shadow: 0 18px 44px rgba(35, 20, 62, 0.24);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.sim-landscape .sim-frame-wrap .container {
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: 45% 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    body.sim-landscape .left-pane {
+      position: static;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    body.sim-landscape .portrait-mode-card {
+      display: none;
+    }
+
+    body.sim-landscape .landscape-mode-card {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 11px;
+    }
+
+    body.sim-landscape .landscape-mode-card .mode-grid {
+      gap: 6px;
+    }
+
+    body.sim-landscape .landscape-mode-card .mode-btn {
+      padding: 4px 4px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    body.sim-landscape .landscape-mode-card .mode-btn .m-main {
+      font-size: 12px;
+    }
+
+    body.sim-landscape .landscape-mode-card .mode-btn .m-sub {
+      font-size: 9px;
+    }
+
+    body.sim-landscape .status-card {
+      padding: 6px 10px;
+      border-radius: 11px;
+      gap: 8px;
+    }
+
+    body.sim-landscape .traffic-box {
+      padding: 4px 7px;
+      gap: 5px;
+    }
+
+    body.sim-landscape .bulb {
+      width: 12px;
+      height: 12px;
+    }
+
+    body.sim-landscape .status-title {
+      font-size: 12.5px;
+    }
+
+    body.sim-landscape .status-sub {
+      font-size: 10.5px;
+    }
+
+    body.sim-landscape #btnScrollDetails {
+      display: none;
+    }
+
+    body.sim-landscape .dial-card-landscape {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 12px;
+      min-height: 0;
+    }
+
+    body.sim-landscape .radar-wrap {
+      width: 280px;
+      height: 280px;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    body.sim-landscape .legend-bar {
+      display: none;
+    }
+
+    body.sim-landscape .right-pane {
+      gap: 6px;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    body.sim-landscape .right-pane .ctrl-card {
+      padding: 6px 10px;
+      border-radius: 11px;
+    }
+
+    body.sim-landscape .ctrl-header {
+      margin-bottom: 3px;
+    }
+
+    body.sim-landscape .ctrl-title {
+      font-size: 12px;
+    }
+
+    body.sim-landscape .num-input-wrap {
+      padding: 0 6px 0 3px;
+      border-radius: 7px;
+    }
+
+    body.sim-landscape .deg-input {
+      width: 48px;
+      font-size: 14px;
+      padding: 1px 2px;
+    }
+
+    body.sim-landscape .deg-unit {
+      font-size: 12.5px;
+    }
+
+    body.sim-landscape input[type="range"] {
+      height: 6px;
+      margin: 3px 0 5px;
+    }
+
+    body.sim-landscape input[type="range"]::-webkit-slider-thumb {
+      width: 17px;
+      height: 17px;
+      border-width: 2.5px;
+    }
+
+    body.sim-landscape .step-grid {
+      gap: 5px;
+    }
+
+    body.sim-landscape .step-btn {
+      padding: 3.5px 0;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    body.sim-landscape #detailsSection {
+      display: none !important;
+    }
+
+    /* Native Mobile Landscape Hardware Orientation */
+    @media (orientation: landscape) and (max-height: 580px) {
+      header {
+        position: relative;
+      }
+      .header-inner {
+        padding: 5px 12px 4px;
+      }
+      .brand-title {
+        font-size: 13px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .btn-pill {
+        padding: 3px 9px;
+        font-size: 11px;
+      }
+      #btnSimLandscape {
+        display: none;
+      }
+
+      .sim-frame-wrap {
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 6px 10px 8px;
+        display: grid;
+        grid-template-columns: 45% 1fr;
+        gap: 10px;
+        align-items: stretch;
+        min-height: calc(100vh - 38px);
+      }
+
+      .left-pane {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        justify-content: space-between;
+      }
+
+      .portrait-mode-card {
+        display: none;
+      }
+      .landscape-mode-card {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 12px;
+      }
+      .landscape-mode-card .mode-grid {
+        gap: 6px;
+      }
+      .landscape-mode-card .mode-btn {
+        padding: 4px 4px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      .landscape-mode-card .mode-btn .m-main {
+        font-size: 12px;
+      }
+      .landscape-mode-card .mode-btn .m-sub {
+        font-size: 9px;
+      }
+
+      .status-card {
+        padding: 6px 10px;
+        border-radius: 12px;
+        gap: 8px;
+      }
+      .traffic-box {
+        padding: 4px 7px;
+        gap: 5px;
+      }
+      .bulb {
+        width: 12px;
+        height: 12px;
+      }
+      .status-title {
+        font-size: 12.5px;
+      }
+      .status-sub {
+        font-size: 10.5px;
+      }
+      #btnScrollDetails {
+        display: none;
+      }
+
+      .dial-card-landscape {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        border-radius: 12px;
+        min-height: 0;
+      }
+      .radar-wrap {
+        width: min(100%, calc(100vh - 115px));
+        max-width: calc(100vh - 115px);
+        max-height: calc(100vh - 115px);
+      }
+      .legend-bar {
+        display: none;
+      }
+
+      .right-pane {
+        gap: 6px;
+        justify-content: space-between;
+      }
+      .right-pane .ctrl-card {
+        padding: 7px 10px;
+        border-radius: 12px;
+      }
+      .ctrl-header {
+        margin-bottom: 4px;
+      }
+      .ctrl-title {
+        font-size: 12px;
+      }
+      .num-input-wrap {
+        padding: 0 6px 0 3px;
+        border-radius: 7px;
+      }
+      .deg-input {
+        width: 50px;
+        font-size: 14px;
+        padding: 1px 2px;
+      }
+      .deg-unit {
+        font-size: 13px;
+      }
+      input[type="range"] {
+        height: 6px;
+        margin: 4px 0 6px;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 18px;
+        height: 18px;
+        border-width: 2.5px;
+      }
+      .step-grid {
+        gap: 5px;
+      }
+      .step-btn {
+        padding: 4px 0;
+        font-size: 11px;
+        border-radius: 7px;
+      }
+
+      #detailsSection {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A329E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+          <span id="txtTitle">Vector Dial 方位角檢核器</span>
+        </div>
+        <div class="brand-sub" id="txtSubtitle">MODE 6.2 | UN-DAMPED (&gt;12 KT)</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-pill" id="btnSimLandscape" type="button" aria-pressed="false">📱 <span id="txtSimLand">模擬橫屏</span></button>
+        <button class="btn-pill accent" id="btnInstall" type="button">📲 <span id="txtInstall">安裝 App</span></button>
+        <button class="btn-pill" id="btnLang" type="button">EN / 繁中</button>
+      </div>
+    </div>
+    <!-- 4-Segment Brand Proportional Bar: Deep Plum 45% | Royal Purple 25% | Lavender 20% | Emerald 10% -->
+    <div class="brand-spectrum-bar" aria-hidden="true">
+      <div class="seg-plum"></div>
+      <div class="seg-royal"></div>
+      <div class="seg-lavender"></div>
+      <div class="seg-emerald"></div>
+    </div>
+  </header>
+
+  <!-- Preview Frame Wrapper (Adapts to Phone Landscape Frame when body.sim-landscape is active) -->
+  <div class="sim-frame-wrap">
+    <main class="container">
+      <!-- Left Column (Portrait Top + Desktop Sticky + Mobile Landscape Left Column) -->
+      <div class="left-pane">
+        <!-- Configuration Mode Selector (Shown in Portrait & Desktop) -->
+        <section class="card portrait-mode-card">
+          <div class="section-label">
+            <span id="lblModeCount">組態模式 (MODE)</span>
+            <span style="font-family:monospace;color:#5A329E;font-weight:800;" id="lblSectorSpec">TYPE-A (4-ZONE)</span>
+          </div>
+          <div class="mode-grid">
+            <button type="button" class="mode-btn active" data-mode="1">
+              <span class="m-main" id="btnMode1">模式 1</span>
+              <span class="m-sub">TYPE-A</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="2">
+              <span class="m-main" id="btnMode2">模式 2</span>
+              <span class="m-sub">TYPE-B</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="3">
+              <span class="m-main" id="btnMode3">模式 3</span>
+              <span class="m-sub">TYPE-A</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Three-Bulb Traffic Light Status Card (Top-Left in Mobile Landscape) -->
+        <section class="card status-card" id="statusCard">
+          <div class="traffic-box">
+            <div class="bulb red" id="bulbRed"></div>
+            <div class="bulb yellow" id="bulbYellow"></div>
+            <div class="bulb green" id="bulbGreen"></div>
+          </div>
+          <div class="status-info">
+            <div class="status-title" id="statusTitle">綠區安全 · 可執行作業</div>
+            <div class="status-sub" id="statusSub">相對偏差 +1° | 安全區</div>
+          </div>
+          <button type="button" class="btn-pill" id="btnScrollDetails">
+            <span id="txtDetailsBtn">明細 ↓</span>
+          </button>
+        </section>
+
+        <!-- Interactive SVG Radar Dial (Bottom-Left in Mobile Landscape) -->
+        <section class="card dial-card-landscape">
+          <div class="radar-wrap" id="radarWrap">
+            <div class="hud-badge" id="hudBadge">A: 149°</div>
+            <svg id="radarSvg" viewBox="-225 -225 450 450">
+              <defs>
+                <radialGradient id="dialBg" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="82%" stop-color="#F7F6FC" />
+                  <stop offset="100%" stop-color="#ECE9F6" />
+                </radialGradient>
+              </defs>
+
+              <!-- Clean Light Compass Circle & Soft Lavender Guide Rings -->
+              <circle cx="0" cy="0" r="185" fill="url(#dialBg)" stroke="#23143E" stroke-width="2.2" />
+              <circle cx="0" cy="0" r="154" fill="none" stroke="#D97706" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4" />
+              <circle cx="0" cy="0" r="136" fill="none" stroke="#A385E0" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="2 4" />
+              <circle cx="0" cy="0" r="90" fill="none" stroke="#A385E0" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="2 4" />
+
+              <!-- Dynamic Risk Sectors Layer (Anchored to Vector V) -->
+              <g id="sectorLayer"></g>
+
+              <!-- Static Compass Ticks & Cardinal Labels Layer -->
+              <g id="tickLayer"></g>
+
+              <!-- Layer 1 (Bottom): Carrier / Vessel Hull (Heading H, Bow y=-178 to Stern y=-48, Total 130px) -->
+              <g id="carrierGroup" style="cursor:grab;">
+                <g id="carrierVisual">
+                  <!-- Generous Transparent Touch Hitbox Spanning Entire Elongated Hull -->
+                  <rect x="-26" y="-182" width="52" height="140" fill="transparent" />
+                  <!-- Subtle Light-Mode Drop Shadow -->
+                  <polygon points="0,-168 15,-144 15,-56 10,-48 -10,-48 -15,-56 -15,-144" fill="rgba(35,20,62,0.14)" transform="translate(2, 2)" />
+                  <!-- Main Elongated Vessel Hull (Bow tip at y=-178, flat Stern extended down to y=-48 near center hub) -->
+                  <polygon points="0,-168 15,-144 15,-56 10,-48 -10,-48 -15,-56 -15,-144" fill="#F59E0B" stroke="#78350F" stroke-width="1.8" stroke-linejoin="round" />
+                  <!-- Sharp High-Contrast Bow Triangle Pointer -->
+                  <polygon points="0,-168 11,-146 -11,-146" fill="#FEF3C7" stroke="#78350F" stroke-width="1" />
+                  <line x1="0" y1="-168" x2="0" y2="-178" stroke="#B45309" stroke-width="2.6" stroke-linecap="round" />
+                  <!-- Elongated Deck & Cargo Hold Grid Lines -->
+                  <rect x="-8" y="-138" width="16" height="80" rx="2.5" fill="#B45309" stroke="#FEF3C7" stroke-width="1.1" />
+                  <line x1="-8" y1="-118" x2="8" y2="-118" stroke="#FEF3C7" stroke-width="1" />
+                  <line x1="-8" y1="-98" x2="8" y2="-98" stroke="#FEF3C7" stroke-width="1" />
+                  <line x1="-8" y1="-78" x2="8" y2="-78" stroke="#FEF3C7" stroke-width="1" />
+                  <!-- Flat Stern Bridge Accent -->
+                  <rect x="-10" y="-55" width="20" height="5" rx="1.5" fill="#23143E" opacity="0.85" />
+                </g>
+              </g>
+
+              <!-- Layer 2 (Middle): Reference Vector V (Ocean Blue, Draggable Handle at y=-198) -->
+              <g id="streamGroup" style="cursor:grab;">
+                <rect x="-22" y="-218" width="44" height="175" fill="transparent" />
+                <line x1="0" y1="-185" x2="0" y2="-48" stroke="#0284C7" stroke-width="2.6" stroke-dasharray="5 4" />
+                <polygon points="0,-42 -7,-56 7,-56" fill="#0284C7" />
+                <circle cx="0" cy="-198" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.2" />
+                <text x="0" y="-194" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="monospace">V</text>
+              </g>
+
+              <!-- Layer 3 (Topmost): Primary Pointer A (Royal Purple + Deep Plum, Large Ring Handle at y=-134) -->
+              <g id="turretGroup" style="cursor:grab;">
+                <rect x="-24" y="-155" width="48" height="185" fill="transparent" />
+                <line x1="0" y1="0" x2="0" y2="-134" stroke="#5A329E" stroke-width="3.2" />
+                <circle cx="0" cy="-134" r="15" fill="#5A329E" stroke="#FFFFFF" stroke-width="2.4" />
+                <circle cx="0" cy="-134" r="4.5" fill="#FFFFFF" />
+                <rect x="-14" y="-20" width="28" height="40" rx="7" fill="#23143E" stroke="#FFFFFF" stroke-width="2" />
+                <polygon points="0,-38 7,-20 -7,-20" fill="#5A329E" stroke="#23143E" stroke-width="1.5" stroke-linejoin="round" />
+                <circle cx="0" cy="0" r="7" fill="#FFFFFF" stroke="#23143E" stroke-width="2.5" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="legend-bar">
+            <div class="legend-item"><span class="dot" style="background:#5A329E;"></span><span id="legTurret">主指針 A (可拖曳)</span></div>
+            <div class="legend-item"><span class="dot" style="background:#0284C7;"></span><span id="legStream">基準流向 V (可拖曳)</span></div>
+            <div class="legend-item"><span class="dot" style="background:#D97706;"></span><span id="legCarrier">載具航向 H (可拖曳)</span></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: (Compact Mode Bar in Mobile Landscape) + 3 Parameter Cards + Bottom Telemetry -->
+      <div class="right-pane">
+        <!-- Compact Mode Selector (Visible ONLY in Mobile Landscape / Simulated Landscape) -->
+        <section class="card landscape-mode-card">
+          <div class="mode-grid">
+            <button type="button" class="mode-btn active" data-mode="1">
+              <span class="m-main" id="btnMode1Land">模式 1</span>
+              <span class="m-sub">TYPE-A</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="2">
+              <span class="m-main" id="btnMode2Land">模式 2</span>
+              <span class="m-sub">TYPE-B</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="3">
+              <span class="m-main" id="btnMode3Land">模式 3</span>
+              <span class="m-sub">TYPE-A</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Control Card 1: Primary Pointer A -->
+        <section class="card ctrl-card">
+          <div class="ctrl-header">
+            <div class="ctrl-title">
+              <span style="color:#5A329E;">●</span>
+              <span id="lblTurret">主指針 A (Primary Pointer)</span>
+            </div>
+            <div class="ctrl-right">
+              <button type="button" class="btn-pill" id="btnAlignStern" style="font-size:11px;padding:4px 8px;">
+                <span id="txtSternBtn">對齊載具 -180°</span>
+              </button>
+              <label class="num-input-wrap purple" aria-label="Primary Pointer A Degrees">
+                <input type="number" class="deg-input" id="numTurret" min="0" max="359" inputmode="numeric" value="149" style="color:#5A329E;" />
+                <span class="deg-unit" style="color:#5A329E;">°</span>
+              </label>
+            </div>
+          </div>
+          <input type="range" id="rngTurret" min="0" max="359" value="149" />
+          <div class="step-grid">
+            <button type="button" class="step-btn" data-target="turret" data-delta="-30">-30°</button>
+            <button type="button" class="step-btn" data-target="turret" data-delta="-1">-1°</button>
+            <button type="button" class="step-btn" data-target="turret" data-delta="1">+1°</button>
+            <button type="button" class="step-btn" data-target="turret" data-delta="30">+30°</button>
+          </div>
+        </section>
+
+        <!-- Control Card 2: Reference Vector V -->
+        <section class="card ctrl-card">
+          <div class="ctrl-header">
+            <div class="ctrl-title">
+              <span style="color:#0284C7;">●</span>
+              <span id="lblStream">基準流向 V (Reference Vector)</span>
+            </div>
+            <div class="ctrl-right">
+              <label class="num-input-wrap cyan" aria-label="Reference Vector V Degrees">
+                <input type="number" class="deg-input" id="numStream" min="0" max="359" inputmode="numeric" value="150" style="color:#0284C7;" />
+                <span class="deg-unit" style="color:#0284C7;">°</span>
+              </label>
+            </div>
+          </div>
+          <input type="range" id="rngStream" min="0" max="359" value="150" />
+          <div class="step-grid">
+            <button type="button" class="step-btn" data-target="stream" data-delta="-30">-30°</button>
+            <button type="button" class="step-btn" data-target="stream" data-delta="-1">-1°</button>
+            <button type="button" class="step-btn" data-target="stream" data-delta="1">+1°</button>
+            <button type="button" class="step-btn" data-target="stream" data-delta="30">+30°</button>
+          </div>
+        </section>
+
+        <!-- Control Card 3: Carrier Heading H -->
+        <section class="card ctrl-card">
+          <div class="ctrl-header">
+            <div class="ctrl-title">
+              <span style="color:#D97706;">●</span>
+              <span id="lblCarrier">載具航向 H (Carrier Heading)</span>
+            </div>
+            <div class="ctrl-right">
+              <label class="num-input-wrap amber" aria-label="Carrier Heading H Degrees">
+                <input type="number" class="deg-input" id="numCarrier" min="0" max="359" inputmode="numeric" value="329" style="color:#B45309;" />
+                <span class="deg-unit" style="color:#B45309;">°</span>
+              </label>
+            </div>
+          </div>
+          <input type="range" id="rngCarrier" min="0" max="359" value="329" />
+          <div class="step-grid">
+            <button type="button" class="step-btn" data-target="carrier" data-delta="-30">-30°</button>
+            <button type="button" class="step-btn" data-target="carrier" data-delta="-1">-1°</button>
+            <button type="button" class="step-btn" data-target="carrier" data-delta="1">+1°</button>
+            <button type="button" class="step-btn" data-target="carrier" data-delta="30">+30°</button>
+          </div>
+        </section>
+
+        <!-- Bottom Telemetry & Protocol Details Card (Hidden in Mobile Landscape) -->
+        <section class="card" id="detailsSection">
+          <div class="section-label">
+            <span id="lblTelemetry">計算明細與容許方位區間 (SUMMARY)</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="tele-box">
+              <div class="tele-k" id="tkTurret">主指針 A / 基準流向 V</div>
+              <div class="tele-v" id="tvAngles">149° / 150°</div>
+            </div>
+            <div class="tele-box">
+              <div class="tele-k" id="tkOffset">相對偏差角 (逆時針為+)</div>
+              <div class="tele-v" id="tvOffset">+1°</div>
+            </div>
+          </div>
+
+          <div class="zone-list">
+            <div class="zone-row">
+              <span style="color:#129A58;font-weight:800;" id="lblGreenRange">🟢 綠區安全方位 (0°~359°)：</span>
+              <span style="font-family:monospace;font-weight:800;" id="valGreenRange">120° ~ 180°</span>
+            </div>
+            <div class="zone-row">
+              <span style="color:#B45309;font-weight:800;" id="lblYellowRange">🟡 黃區待機方位 (0°~359°)：</span>
+              <span style="font-family:monospace;font-weight:800;" id="valYellowRange">240° ~ 060°</span>
+            </div>
+          </div>
+
+          <div class="protocol-box" id="protocolText"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Install App Modal -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:16px;color:#23143E;" id="modTitle">📲 加入手機主畫面 (離線模式)</strong>
+        <button type="button" class="btn-pill" id="btnCloseModal">✕</button>
+      </div>
+      <div style="font-size:13px;color:#473D5C;line-height:1.6;" id="modBody">
+        <p style="margin-top:0;">本工具內建離線快取引擎，加入手機主畫面後即使處於無訊號區域亦可全螢幕運作：</p>
+        <p><strong>iPhone / iPad (Safari)：</strong><br>點擊底部「分享」圖示 ➔ 選擇「加入主畫面」➔ 點擊右上角「新增」。</p>
+        <p style="margin-bottom:0;"><strong>Android (Chrome)：</strong><br>點擊右上角「⋮」選單 ➔ 選擇「加到主畫面」或「安裝應用程式」。</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.onerror = function (msg) {
+      if (window.console && console.warn) {
+        console.warn("Vector Dial runtime notice:", msg);
+      }
+      return true;
+    };
+
+    (function () {
+      // =======================================================================
+      // 1. Application State & Bilingual Strings
+      // =======================================================================
+      var state = {
+        lang: "zh",
+        mode: 1,
+        turret: 149,  // Primary Pointer A
+        stream: 150,  // Reference Vector V
+        carrier: 329, // Carrier Heading H
+        simLandscape: false,
+        dragging: null,
+        dragStartPointerDeg: 0,
+        dragStartValueDeg: 0
+      };
+
+      var i18n = {
+        zh: {
+          title: "Vector Dial 方位角檢核器",
+          subtitle: "MODE 6.2 | UN-DAMPED (>12 KT)",
+          simLandOff: "模擬橫屏",
+          simLandOn: "還原視窗",
+          install: "安裝 App",
+          modeCount: "組態模式 (MODE)",
+          mode1: "模式 1",
+          mode2: "模式 2",
+          mode3: "模式 3",
+          detailsBtn: "明細 ↓",
+          legTurret: "主指針 A (可拖曳)",
+          legStream: "基準流向 V (可拖曳)",
+          legCarrier: "載具航向 H (可拖曳)",
+          lblTurret: "主指針 A (Primary Pointer)",
+          sternBtn: "對齊載具 -180°",
+          lblStream: "基準流向 V (Reference Vector)",
+          lblCarrier: "載具航向 H (Carrier Heading)",
+          lblTelemetry: "計算明細與容許方位區間 (SUMMARY)",
+          tkTurret: "主指針 A / 基準流向 V",
+          tkOffset: "相對偏差角 (逆時針為+)",
+          lblGreenRange: "🟢 綠區安全方位 (0°~359°)：",
+          lblYellowRange: "🟡 黃區待機方位 (0°~359°)：",
+          statusGreen: "綠區安全 · 可執行作業",
+          statusYellow: "黃區待機 · 容許停留",
+          statusRed: "紅區禁止 · 嚴禁停留",
+          subPrefix: "相對偏差 ",
+          zoneGreen: "安全區",
+          zoneYellow: "待機區",
+          zoneRed: "禁止區",
+          hudTurret: "指針 A",
+          hudStream: "流向 V",
+          hudCarrier: "航向 H",
+          proto1: "<strong>[模式 1 規範]</strong>：將主軸對齊 6 點鐘方向並解除鎖定，將主指針 A 偏轉至<strong>綠區或黃區</strong>待機，嚴禁停留在紅區。",
+          proto2Red: "<strong>[模式 2 警告 — 立即中止]</strong>：目前落入紅區（或無法確保停留在綠/黃區），<strong>嚴禁執行第 2 階段載入！</strong>請退回模式 1 並依 TYPE-A 方位規避。",
+          proto2Safe: "<strong>[模式 2 規範]</strong>：僅在可確保主指針 A 停留在綠區或黃區時才准許載入第 2 軸（注意逆時針 +110°~+150° 為紅區）；載入後解除鎖定並偏轉至安全區。",
+          proto3: "<strong>[模式 3 規範]</strong>：解除鎖定並將主指針 A 偏轉至<strong>綠區或黃區</strong>（避開紅區），持續監控感測器讀數與目視狀態。",
+          modTitle: "📲 加入手機主畫面 (離線模式)",
+          modBody: "<p style=\"margin-top:0;\">本工具內建離線快取引擎，加入手機主畫面後即使處於無訊號區域亦可全螢幕運作：</p><p><strong>iPhone / iPad (Safari)：</strong><br>點擊底部「分享」圖示 ➔ 選擇「加入主畫面」➔ 點擊右上角「新增」。</p><p style=\"margin-bottom:0;\"><strong>Android (Chrome)：</strong><br>點擊右上角「⋮」選單 ➔ 選擇「加到主畫面」或「安裝應用程式」。</p>"
+        },
+        en: {
+          title: "Vector Dial Azimuth Check",
+          subtitle: "MODE 6.2 | UN-DAMPED (>12 KT)",
+          simLandOff: "Landscape Sim",
+          simLandOn: "Restore View",
+          install: "Install App",
+          modeCount: "CONFIGURATION MODE",
+          mode1: "Mode 1",
+          mode2: "Mode 2",
+          mode3: "Mode 3",
+          detailsBtn: "Details ↓",
+          legTurret: "Pointer A (Drag)",
+          legStream: "Vector V (Drag)",
+          legCarrier: "Heading H (Drag)",
+          lblTurret: "Pointer A (Primary Pointer)",
+          sternBtn: "Align H -180°",
+          lblStream: "Vector V (Reference Vector)",
+          lblCarrier: "Heading H (Carrier Heading)",
+          lblTelemetry: "SUMMARY & SAFE AZIMUTH SECTORS",
+          tkTurret: "Pointer A / Vector V",
+          tkOffset: "Relative Offset (CCW is +)",
+          lblGreenRange: "🟢 Green Safe Sector (0°~359°):",
+          lblYellowRange: "🟡 Yellow Standby Sector (0°~359°):",
+          statusGreen: "GREEN · SAFE TO OPERATE",
+          statusYellow: "YELLOW · STANDBY ALLOWED",
+          statusRed: "RED · HOLD PROHIBITED",
+          subPrefix: "Offset ",
+          zoneGreen: "Safe Zone",
+          zoneYellow: "Standby Zone",
+          zoneRed: "Restricted Zone",
+          hudTurret: "A",
+          hudStream: "V",
+          hudCarrier: "H",
+          proto1: "<strong>[Mode 1 Protocol]</strong>: Position primary axis to 6 o'clock, release locks, and align Pointer A into <strong>Green or Yellow zone</strong>. Do not hold in Red zone.",
+          proto2Red: "<strong>[Mode 2 Warning — ABORT]</strong>: Currently in Red zone (or safe zone cannot be maintained). <strong>DO NOT load Stage 2!</strong> Revert to Mode 1 TYPE-A shelter.",
+          proto2Safe: "<strong>[Mode 2 Protocol]</strong>: Load Axis 2 only if Green/Yellow zone can be maintained (note CCW +110° to +150° Red wedge). Release locks and align to safe zone.",
+          proto3: "<strong>[Mode 3 Protocol]</strong>: Release locks and align Pointer A into <strong>Green or Yellow zone</strong> (avoid Red zones). Maintain continuous sensor & visual monitoring.",
+          modTitle: "📲 Add to Home Screen (Offline)",
+          modBody: "<p style=\"margin-top:0;\">Built-in offline cache allows full-screen execution without network signal:</p><p><strong>iPhone / iPad (Safari)：</strong><br>Tap Share icon ➔ \"Add to Home Screen\" ➔ Tap \"Add\".</p><p style=\"margin-bottom:0;\"><strong>Android (Chrome)：</strong><br>Tap \"⋮\" menu ➔ \"Add to Home screen\" or \"Install app\".</p>"
+        }
+      };
+
+      // =======================================================================
+      // 2. Angular Geometry & Risk Sector Classification
+      // =======================================================================
+      function norm360(deg) {
+        return ((Math.round(Number(deg)) % 360) + 360) % 360;
+      }
+
+      // Signed offset: CCW from Reference Vector V is positive (+), CW is negative (-)
+      function getSignedOffset(pointerADeg, vectorVDeg) {
+        var diff = (((vectorVDeg - pointerADeg + 180) % 360) + 360) % 360 - 180;
+        if (diff === -180) return 180;
+        return diff;
+      }
+
+      function fmtSigned(deg) {
+        if (deg > 0) return "+" + deg + "°";
+        return deg + "°";
+      }
+
+      function pad3(deg) {
+        return String(norm360(deg)).padStart(3, "0") + "°";
+      }
+
+      function evaluateZone(mode, offset) {
+        if (mode === 1 || mode === 3) {
+          if (offset >= -30 && offset <= 30) return "green";
+          if ((offset > -90 && offset < -30) || (offset > 30 && offset < 90)) return "red";
+          return "yellow";
+        } else {
+          // Mode 2 (TYPE-B asymmetric 7 zones, CCW positive)
+          if (offset >= -30 && offset <= 30) return "green";
+          if (offset > -90 && offset < -30) return "red";
+          if (offset >= -180 && offset <= -90) return "yellow";
+          if (offset > 30 && offset < 90) return "red";
+          if (offset >= 90 && offset <= 110) return "yellow";
+          if (offset > 110 && offset < 150) return "red";
+          return "yellow";
+        }
+      }
+
+      function offsetRangeToCompassText(vectorVDeg, minOff, maxOff) {
+        var startCompass = norm360(vectorVDeg - maxOff);
+        var endCompass = norm360(vectorVDeg - minOff);
+        return pad3(startCompass) + " ~ " + pad3(endCompass);
+      }
+
+      function createSectorPath(radius, startAngleCW, endAngleCW) {
+        var toRad = function (deg) {
+          return ((deg - 90) * Math.PI) / 180;
+        };
+        var sweep = (((endAngleCW - startAngleCW) % 360) + 360) % 360;
+        if (sweep === 0) sweep = 360;
+        var largeArc = sweep > 180 ? 1 : 0;
+        var x1 = radius * Math.cos(toRad(startAngleCW));
+        var y1 = radius * Math.sin(toRad(startAngleCW));
+        var x2 = radius * Math.cos(toRad(endAngleCW));
+        var y2 = radius * Math.sin(toRad(endAngleCW));
+        return "M 0 0 L " + x1.toFixed(2) + " " + y1.toFixed(2) + " A " + radius + " " + radius + " 0 " + largeArc + " 1 " + x2.toFixed(2) + " " + y2.toFixed(2) + " Z";
+      }
+
+      // =======================================================================
+      // 3. SVG Radar Dial Rendering
+      // =======================================================================
+      function buildTicks() {
+        var tickLayer = document.getElementById("tickLayer");
+        if (!tickLayer) return;
+        var html = "";
+        for (var d = 0; d < 360; d += 10) {
+          var isMajor = d % 30 === 0;
+          var r1 = isMajor ? 173 : 178;
+          var r2 = 185;
+          var rad = ((d - 90) * Math.PI) / 180;
+          var x1 = r1 * Math.cos(rad);
+          var y1 = r1 * Math.sin(rad);
+          var x2 = r2 * Math.cos(rad);
+          var y2 = r2 * Math.sin(rad);
+          html += "<line x1=\"" + x1.toFixed(1) + "\" y1=\"" + y1.toFixed(1) + "\" x2=\"" + x2.toFixed(1) + "\" y2=\"" + y2.toFixed(1) + "\" stroke=\"" + (isMajor ? "#23143E" : "#9E95B5") + "\" stroke-width=\"" + (isMajor ? 2 : 1) + "\" />";
+
+          if (isMajor) {
+            var tr = 204;
+            var tx = tr * Math.cos(rad);
+            var ty = tr * Math.sin(rad);
+            var label = d + "°";
+            var color = "#645B78";
+            var weight = "700";
+            if (d === 0) { label = "N"; color = "#5A329E"; weight = "900"; }
+            else if (d === 90) { label = "E"; color = "#23143E"; weight = "800"; }
+            else if (d === 180) { label = "S"; color = "#23143E"; weight = "800"; }
+            else if (d === 270) { label = "W"; color = "#23143E"; weight = "800"; }
+            html += "<text x=\"" + tx.toFixed(1) + "\" y=\"" + (ty + 4).toFixed(1) + "\" text-anchor=\"middle\" fill=\"" + color + "\" font-size=\"11\" font-weight=\"" + weight + "\" font-family=\"monospace\">" + label + "</text>";
+          }
+        }
+        tickLayer.innerHTML = html;
+      }
+
+      function renderSectors() {
+        var sectorLayer = document.getElementById("sectorLayer");
+        if (!sectorLayer) return;
+        var s = state.stream;
+        var zones = state.mode === 2
+          ? [
+              { min: -30, max: 30, color: "rgba(18, 154, 88, 0.24)", stroke: "#129A58" },
+              { min: -90, max: -30, color: "rgba(220, 38, 38, 0.22)", stroke: "#DC2626" },
+              { min: -180, max: -90, color: "rgba(234, 179, 8, 0.26)", stroke: "#CA8A04" },
+              { min: 30, max: 90, color: "rgba(220, 38, 38, 0.22)", stroke: "#DC2626" },
+              { min: 90, max: 110, color: "rgba(234, 179, 8, 0.28)", stroke: "#CA8A04" },
+              { min: 110, max: 150, color: "rgba(220, 38, 38, 0.28)", stroke: "#DC2626" },
+              { min: 150, max: 180, color: "rgba(234, 179, 8, 0.26)", stroke: "#CA8A04" }
+            ]
+          : [
+              { min: -30, max: 30, color: "rgba(18, 154, 88, 0.24)", stroke: "#129A58" },
+              { min: -90, max: -30, color: "rgba(220, 38, 38, 0.22)", stroke: "#DC2626" },
+              { min: 30, max: 90, color: "rgba(220, 38, 38, 0.22)", stroke: "#DC2626" },
+              { min: 90, max: 270, color: "rgba(234, 179, 8, 0.24)", stroke: "#CA8A04" }
+            ];
+
+        var html = "";
+        for (var i = 0; i < zones.length; i++) {
+          var z = zones[i];
+          var startCW = norm360(s - z.max);
+          var endCW = norm360(s - z.min);
+          var d = createSectorPath(136, startCW, endCW);
+          html += "<path d=\"" + d + "\" fill=\"" + z.color + "\" stroke=\"" + z.stroke + "\" stroke-width=\"1.2\" stroke-opacity=\"0.65\" />";
+        }
+
+        var markers = state.mode === 2
+          ? [-30, 30, -90, 90, 110, 150]
+          : [-30, 30, -90, 90];
+
+        for (var j = 0; j < markers.length; j++) {
+          var m = markers[j];
+          var angCW = norm360(s - m);
+          var rad = ((angCW - 90) * Math.PI) / 180;
+          var lx = 120 * Math.cos(rad);
+          var ly = 120 * Math.sin(rad);
+          var txt = m > 0 ? "+" + m + "°" : m + "°";
+          html += "<text x=\"" + lx.toFixed(1) + "\" y=\"" + (ly + 3).toFixed(1) + "\" text-anchor=\"middle\" fill=\"#23143E\" font-size=\"9\" font-weight=\"800\" font-family=\"monospace\">" + txt + "</text>";
+        }
+
+        sectorLayer.innerHTML = html;
+      }
+
+      // =======================================================================
+      // 4. Main UI Synchronization
+      // =======================================================================
+      function updateUI(skipFocusedInput) {
+        var t = i18n[state.lang];
+        var offset = getSignedOffset(state.turret, state.stream);
+        var zone = evaluateZone(state.mode, offset);
+
+        document.getElementById("txtTitle").textContent = t.title;
+        document.getElementById("txtSubtitle").textContent = t.subtitle;
+        document.getElementById("txtSimLand").textContent = state.simLandscape ? t.simLandOn : t.simLandOff;
+        document.getElementById("txtInstall").textContent = t.install;
+        document.getElementById("lblModeCount").textContent = t.modeCount;
+        document.getElementById("btnMode1").textContent = t.mode1;
+        document.getElementById("btnMode2").textContent = t.mode2;
+        document.getElementById("btnMode3").textContent = t.mode3;
+        document.getElementById("btnMode1Land").textContent = t.mode1;
+        document.getElementById("btnMode2Land").textContent = t.mode2;
+        document.getElementById("btnMode3Land").textContent = t.mode3;
+        document.getElementById("lblSectorSpec").textContent = state.mode === 2 ? "TYPE-B (7-ZONE)" : "TYPE-A (4-ZONE)";
+        document.getElementById("txtDetailsBtn").textContent = t.detailsBtn;
+        document.getElementById("legTurret").textContent = t.legTurret;
+        document.getElementById("legStream").textContent = t.legStream;
+        document.getElementById("legCarrier").textContent = t.legCarrier;
+        document.getElementById("lblTurret").textContent = t.lblTurret;
+        document.getElementById("txtSternBtn").textContent = t.sternBtn;
+        document.getElementById("lblStream").textContent = t.lblStream;
+        document.getElementById("lblCarrier").textContent = t.lblCarrier;
+        document.getElementById("lblTelemetry").textContent = t.lblTelemetry;
+        document.getElementById("tkTurret").textContent = t.tkTurret;
+        document.getElementById("tkOffset").textContent = t.tkOffset;
+        document.getElementById("lblGreenRange").textContent = t.lblGreenRange;
+        document.getElementById("lblYellowRange").textContent = t.lblYellowRange;
+        document.getElementById("modTitle").textContent = t.modTitle;
+        document.getElementById("modBody").innerHTML = t.modBody;
+
+        // Simulated Landscape Toggle State
+        var btnSim = document.getElementById("btnSimLandscape");
+        if (state.simLandscape) {
+          document.body.classList.add("sim-landscape");
+          btnSim.classList.add("sim-active");
+          btnSim.setAttribute("aria-pressed", "true");
+        } else {
+          document.body.classList.remove("sim-landscape");
+          btnSim.classList.remove("sim-active");
+          btnSim.setAttribute("aria-pressed", "false");
+        }
+
+        var modeBtns = document.querySelectorAll(".mode-btn");
+        for (var i = 0; i < modeBtns.length; i++) {
+          var btn = modeBtns[i];
+          if (Number(btn.getAttribute("data-mode")) === state.mode) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        }
+
+        // Sync Range Sliders
+        document.getElementById("rngTurret").value = state.turret;
+        document.getElementById("rngStream").value = state.stream;
+        document.getElementById("rngCarrier").value = state.carrier;
+
+        // Sync Direct Numeric Input Fields
+        var numTurret = document.getElementById("numTurret");
+        var numStream = document.getElementById("numStream");
+        var numCarrier = document.getElementById("numCarrier");
+        if (!skipFocusedInput || document.activeElement !== numTurret) {
+          numTurret.value = state.turret;
+        }
+        if (!skipFocusedInput || document.activeElement !== numStream) {
+          numStream.value = state.stream;
+        }
+        if (!skipFocusedInput || document.activeElement !== numCarrier) {
+          numCarrier.value = state.carrier;
+        }
+
+        // Rotate SVG Groups
+        document.getElementById("turretGroup").setAttribute("transform", "rotate(" + state.turret + ")");
+        document.getElementById("streamGroup").setAttribute("transform", "rotate(" + state.stream + ")");
+        document.getElementById("carrierGroup").setAttribute("transform", "rotate(" + state.carrier + ")");
+        renderSectors();
+
+        // Traffic Light Bulbs & Status Banner
+        var bulbRed = document.getElementById("bulbRed");
+        var bulbYellow = document.getElementById("bulbYellow");
+        var bulbGreen = document.getElementById("bulbGreen");
+        var statusCard = document.getElementById("statusCard");
+        var statusTitle = document.getElementById("statusTitle");
+        var statusSub = document.getElementById("statusSub");
+
+        bulbRed.classList.toggle("on", zone === "red");
+        bulbYellow.classList.toggle("on", zone === "yellow");
+        bulbGreen.classList.toggle("on", zone === "green");
+
+        if (zone === "green") {
+          statusCard.style.borderColor = "#129A58";
+          statusCard.style.backgroundColor = "#F2FBF6";
+          statusTitle.style.color = "#0D7A45";
+          statusTitle.textContent = t.statusGreen;
+          statusSub.textContent = t.subPrefix + fmtSigned(offset) + " | " + t.zoneGreen;
+        } else if (zone === "yellow") {
+          statusCard.style.borderColor = "#D97706";
+          statusCard.style.backgroundColor = "#FFFBEB";
+          statusTitle.style.color = "#B45309";
+          statusTitle.textContent = t.statusYellow;
+          statusSub.textContent = t.subPrefix + fmtSigned(offset) + " | " + t.zoneYellow;
+        } else {
+          statusCard.style.borderColor = "#DC2626";
+          statusCard.style.backgroundColor = "#FEF2F2";
+          statusTitle.style.color = "#B91C1C";
+          statusTitle.textContent = t.statusRed;
+          statusSub.textContent = t.subPrefix + fmtSigned(offset) + " | " + t.zoneRed;
+        }
+
+        // Bottom Summary Readouts & Safe Azimuth Ranges
+        document.getElementById("tvAngles").textContent = pad3(state.turret) + " / " + pad3(state.stream);
+        document.getElementById("tvOffset").textContent = fmtSigned(offset);
+        document.getElementById("tvOffset").style.color =
+          zone === "green" ? "#129A58" : zone === "yellow" ? "#B45309" : "#DC2626";
+
+        var greenTxt = offsetRangeToCompassText(state.stream, -30, 30);
+        document.getElementById("valGreenRange").textContent = greenTxt;
+
+        if (state.mode === 2) {
+          var y1 = offsetRangeToCompassText(state.stream, -180, -90);
+          var y2 = offsetRangeToCompassText(state.stream, 90, 110);
+          var y3 = offsetRangeToCompassText(state.stream, 150, 180);
+          document.getElementById("valYellowRange").textContent = y1 + " | " + y2 + " | " + y3;
+        } else {
+          document.getElementById("valYellowRange").textContent = offsetRangeToCompassText(state.stream, 90, 270);
+        }
+
+        // Dynamic Protocol Guidance
+        var protoEl = document.getElementById("protocolText");
+        if (state.mode === 1) {
+          protoEl.innerHTML = t.proto1;
+          protoEl.style.borderLeftColor = "#5A329E";
+        } else if (state.mode === 2) {
+          protoEl.innerHTML = zone === "red" ? t.proto2Red : t.proto2Safe;
+          protoEl.style.borderLeftColor = zone === "red" ? "#DC2626" : "#D97706";
+        } else {
+          protoEl.innerHTML = t.proto3;
+          protoEl.style.borderLeftColor = "#5A329E";
+        }
+      }
+
+      // =======================================================================
+      // 5. Smooth Delta-Angle Dragging (Pointer + Touch + Mouse Events)
+      // =======================================================================
+      function setupRadarDrag() {
+        var svg = document.getElementById("radarSvg");
+        var hud = document.getElementById("hudBadge");
+        if (!svg || !hud) return;
+
+        function getRawPointerDeg(evt) {
+          var rect = svg.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          var pt = (evt.touches && evt.touches.length > 0) ? evt.touches[0] : evt;
+          var rad = Math.atan2(pt.clientY - cy, pt.clientX - cx);
+          return (rad * 180) / Math.PI + 90;
+        }
+
+        function startDrag(target, evt) {
+          if (evt.cancelable) evt.preventDefault();
+          evt.stopPropagation();
+          state.dragging = target;
+          state.dragStartPointerDeg = getRawPointerDeg(evt);
+          state.dragStartValueDeg = state[target];
+          updateHud();
+          hud.classList.add("visible");
+        }
+
+        function updateHud() {
+          if (!state.dragging) return;
+          var t = i18n[state.lang];
+          if (state.dragging === "turret") hud.textContent = t.hudTurret + ": " + pad3(state.turret);
+          if (state.dragging === "stream") hud.textContent = t.hudStream + ": " + pad3(state.stream);
+          if (state.dragging === "carrier") hud.textContent = t.hudCarrier + ": " + pad3(state.carrier);
+        }
+
+        function onMove(evt) {
+          if (!state.dragging) return;
+          if (evt.cancelable) evt.preventDefault();
+          var currPointerDeg = getRawPointerDeg(evt);
+          var delta = currPointerDeg - state.dragStartPointerDeg;
+          state[state.dragging] = norm360(state.dragStartValueDeg + delta);
+          updateUI(false);
+          updateHud();
+        }
+
+        function endDrag() {
+          if (!state.dragging) return;
+          state.dragging = null;
+          hud.classList.remove("visible");
+        }
+
+        var targets = ["turret", "stream", "carrier"];
+        for (var i = 0; i < targets.length; i++) {
+          (function (key) {
+            var el = document.getElementById(key + "Group");
+            if (!el) return;
+            el.addEventListener("pointerdown", function (e) { startDrag(key, e); });
+            el.addEventListener("touchstart", function (e) { startDrag(key, e); }, { passive: false });
+            el.addEventListener("mousedown", function (e) { startDrag(key, e); });
+          })(targets[i]);
+        }
+
+        window.addEventListener("pointermove", onMove, { passive: false });
+        window.addEventListener("touchmove", onMove, { passive: false });
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("pointerup", endDrag);
+        window.addEventListener("touchend", endDrag);
+        window.addEventListener("mouseup", endDrag);
+      }
+
+      // =======================================================================
+      // 6. Control Event Bindings (Direct Numeric Inputs, Sliders, Steppers)
+      // =======================================================================
+      function bindNumericInput(inputId, stateKey) {
+        var el = document.getElementById(inputId);
+        if (!el) return;
+
+        el.addEventListener("focus", function () {
+          try {
+            el.select();
+          } catch (err) {}
+        });
+
+        el.addEventListener("input", function () {
+          var raw = el.value.trim();
+          if (raw === "") return;
+          var parsed = Number(raw);
+          if (!isNaN(parsed) && parsed >= 0 && parsed <= 359) {
+            state[stateKey] = Math.round(parsed);
+            updateUI(true);
+          }
+        });
+
+        function commitValue() {
+          var raw = el.value.trim();
+          if (raw === "" || isNaN(Number(raw))) {
+            el.value = state[stateKey];
+          } else {
+            state[stateKey] = norm360(Number(raw));
+            el.value = state[stateKey];
+          }
+          updateUI(false);
+        }
+
+        el.addEventListener("blur", commitValue);
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            commitValue();
+            el.blur();
+          }
+        });
+      }
+
+      function bindEvents() {
+        document.getElementById("btnSimLandscape").addEventListener("click", function () {
+          state.simLandscape = !state.simLandscape;
+          updateUI(false);
+        });
+
+        var modeBtns = document.querySelectorAll(".mode-btn");
+        for (var i = 0; i < modeBtns.length; i++) {
+          (function (btn) {
+            btn.addEventListener("click", function () {
+              state.mode = Number(btn.getAttribute("data-mode"));
+              updateUI(false);
+            });
+          })(modeBtns[i]);
+        }
+
+        // Sliders
+        document.getElementById("rngTurret").addEventListener("input", function (e) {
+          state.turret = norm360(e.target.value);
+          updateUI(false);
+        });
+        document.getElementById("rngStream").addEventListener("input", function (e) {
+          state.stream = norm360(e.target.value);
+          updateUI(false);
+        });
+        document.getElementById("rngCarrier").addEventListener("input", function (e) {
+          state.carrier = norm360(e.target.value);
+          updateUI(false);
+        });
+
+        // Direct Numeric Inputs
+        bindNumericInput("numTurret", "turret");
+        bindNumericInput("numStream", "stream");
+        bindNumericInput("numCarrier", "carrier");
+
+        // Stepper Buttons (-30°, -1°, +1°, +30°)
+        var stepBtns = document.querySelectorAll(".step-btn");
+        for (var j = 0; j < stepBtns.length; j++) {
+          (function (btn) {
+            btn.addEventListener("click", function () {
+              var target = btn.getAttribute("data-target");
+              var delta = Number(btn.getAttribute("data-delta"));
+              state[target] = norm360(state[target] + delta);
+              updateUI(false);
+            });
+          })(stepBtns[j]);
+        }
+
+        document.getElementById("btnAlignStern").addEventListener("click", function () {
+          state.turret = norm360(state.carrier + 180);
+          updateUI(false);
+        });
+
+        document.getElementById("btnLang").addEventListener("click", function () {
+          state.lang = state.lang === "zh" ? "en" : "zh";
+          updateUI(false);
+        });
+
+        document.getElementById("btnScrollDetails").addEventListener("click", function () {
+          var sec = document.getElementById("detailsSection");
+          if (sec && sec.scrollIntoView) {
+            sec.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+
+        var modal = document.getElementById("installModal");
+        document.getElementById("btnInstall").addEventListener("click", function () {
+          modal.classList.add("open");
+        });
+        document.getElementById("btnCloseModal").addEventListener("click", function () {
+          modal.classList.remove("open");
+        });
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+      }
+
+      // =======================================================================
+      // 7. Embedded PWA Icon, Manifest & Service Worker (Brand Palette)
+      // =======================================================================
+      function initPWA() {
+        try {
+          var canvas = document.createElement("canvas");
+          canvas.width = 512;
+          canvas.height = 512;
+          var ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          // Clean White Background
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, 512, 512);
+
+          // 4-Segment Brand Top Bar
+          ctx.fillStyle = "#23143E"; ctx.fillRect(0, 0, 230, 24);
+          ctx.fillStyle = "#5A329E"; ctx.fillRect(230, 0, 128, 24);
+          ctx.fillStyle = "#A385E0"; ctx.fillRect(358, 0, 102, 24);
+          ctx.fillStyle = "#129A58"; ctx.fillRect(460, 0, 52, 24);
+
+          // Deep Plum Compass Ring
+          ctx.strokeStyle = "#23143E";
+          ctx.lineWidth = 18;
+          ctx.beginPath();
+          ctx.arc(256, 266, 185, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Emerald Green Safe Arc at Top
+          ctx.fillStyle = "rgba(18, 154, 88, 0.28)";
+          ctx.beginPath();
+          ctx.moveTo(256, 266);
+          ctx.arc(256, 266, 170, -Math.PI * 0.67, -Math.PI * 0.33);
+          ctx.closePath();
+          ctx.fill();
+
+          // Soft Lavender Crosshairs
+          ctx.strokeStyle = "#A385E0";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(256, 62); ctx.lineTo(256, 470);
+          ctx.moveTo(52, 266); ctx.lineTo(460, 266);
+          ctx.stroke();
+
+          // Royal Purple Pointer Diamond
+          ctx.fillStyle = "#5A329E";
+          ctx.beginPath();
+          ctx.moveTo(256, 122);
+          ctx.lineTo(292, 266);
+          ctx.lineTo(256, 368);
+          ctx.lineTo(220, 266);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath();
+          ctx.arc(256, 266, 16, 0, Math.PI * 2);
+          ctx.fill();
+
+          var iconUrl = canvas.toDataURL("image/png");
+          var appleIcon = document.getElementById("apple-touch-icon");
+          if (appleIcon) appleIcon.href = iconUrl;
+
+          var manifest = {
+            name: "Vector Dial Azimuth Check",
+            short_name: "Vector Dial",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#FFFFFF",
+            theme_color: "#FFFFFF",
+            icons: [{ src: iconUrl, sizes: "512x512", type: "image/png" }]
+          };
+          var manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+          var manifestLink = document.getElementById("pwa-manifest");
+          if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+
+          if ("serviceWorker" in navigator && location.protocol && location.protocol.indexOf("http") === 0) {
+            var swCode = "var CACHE='vector-dial-v6';self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(['./']);}));self.skipWaiting();});self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request);}));});";
+            var swBlob = new Blob([swCode], { type: "application/javascript" });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function () {});
+          }
+        } catch (err) {}
+      }
+
+      function bootstrap() {
+        buildTicks();
+        setupRadarDrag();
+        bindEvents();
+        updateUI(false);
+        initPWA();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
