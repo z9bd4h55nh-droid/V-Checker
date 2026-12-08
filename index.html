@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -174,7 +174,7 @@
     }
 
     @media (min-width: 1024px) {
-      body:not(.sim-landscape) .container {
+      .container {
         max-width: 1150px;
         display: grid;
         grid-template-columns: 500px 1fr;
@@ -182,7 +182,7 @@
         gap: 22px;
         padding-top: 22px;
       }
-      body:not(.sim-landscape) .left-pane {
+      .left-pane {
         position: sticky;
         top: 76px;
       }
@@ -598,190 +598,12 @@
     }
 
     /* =========================================================================
-       2. REAL MOBILE LANDSCAPE & SIMULATED LANDSCAPE PREVIEW (body.sim-landscape)
+       2. NATIVE MOBILE LANDSCAPE MODE
        - Left Column (45%): Top Traffic Light Card + Bottom Auto-Scaled Dial
        - Right Column (55%): Compact Mode 1/2/3 + 3 Parameter Cards
        - Bottom Details (#detailsSection) & Legend Bar omitted
        ========================================================================= */
-    body.sim-landscape {
-      background-color: #E7E4F0;
-      padding-bottom: 16px;
-    }
-
-    body.sim-landscape .sim-frame-wrap {
-      max-width: 844px;
-      height: 390px;
-      margin: 14px auto;
-      background-color: var(--bg-base);
-      border: 2.5px solid var(--plum-deep);
-      border-radius: 26px;
-      box-shadow: 0 18px 44px rgba(35, 20, 62, 0.24);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    body.sim-landscape .sim-frame-wrap .container {
-      width: 100%;
-      max-width: 100%;
-      height: 100%;
-      padding: 8px 12px;
-      display: grid;
-      grid-template-columns: 45% 1fr;
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    body.sim-landscape .left-pane {
-      position: static;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      justify-content: space-between;
-      min-height: 0;
-    }
-
-    body.sim-landscape .portrait-mode-card {
-      display: none;
-    }
-
-    body.sim-landscape .landscape-mode-card {
-      display: block;
-      padding: 6px 8px;
-      border-radius: 11px;
-    }
-
-    body.sim-landscape .landscape-mode-card .mode-grid {
-      gap: 6px;
-    }
-
-    body.sim-landscape .landscape-mode-card .mode-btn {
-      padding: 4px 4px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    body.sim-landscape .landscape-mode-card .mode-btn .m-main {
-      font-size: 12px;
-    }
-
-    body.sim-landscape .landscape-mode-card .mode-btn .m-sub {
-      font-size: 9px;
-    }
-
-    body.sim-landscape .status-card {
-      padding: 6px 10px;
-      border-radius: 11px;
-      gap: 8px;
-    }
-
-    body.sim-landscape .traffic-box {
-      padding: 4px 7px;
-      gap: 5px;
-    }
-
-    body.sim-landscape .bulb {
-      width: 12px;
-      height: 12px;
-    }
-
-    body.sim-landscape .status-title {
-      font-size: 12.5px;
-    }
-
-    body.sim-landscape .status-sub {
-      font-size: 10.5px;
-    }
-
-    body.sim-landscape #btnScrollDetails {
-      display: none;
-    }
-
-    body.sim-landscape .dial-card-landscape {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      border-radius: 12px;
-      min-height: 0;
-    }
-
-    body.sim-landscape .radar-wrap {
-      width: 280px;
-      height: 280px;
-      max-width: 100%;
-      max-height: 100%;
-    }
-
-    body.sim-landscape .legend-bar {
-      display: none;
-    }
-
-    body.sim-landscape .right-pane {
-      gap: 6px;
-      justify-content: space-between;
-      min-height: 0;
-    }
-
-    body.sim-landscape .right-pane .ctrl-card {
-      padding: 6px 10px;
-      border-radius: 11px;
-    }
-
-    body.sim-landscape .ctrl-header {
-      margin-bottom: 3px;
-    }
-
-    body.sim-landscape .ctrl-title {
-      font-size: 12px;
-    }
-
-    body.sim-landscape .num-input-wrap {
-      padding: 0 6px 0 3px;
-      border-radius: 7px;
-    }
-
-    body.sim-landscape .deg-input {
-      width: 48px;
-      font-size: 14px;
-      padding: 1px 2px;
-    }
-
-    body.sim-landscape .deg-unit {
-      font-size: 12.5px;
-    }
-
-    body.sim-landscape input[type="range"] {
-      height: 6px;
-      margin: 3px 0 5px;
-    }
-
-    body.sim-landscape input[type="range"]::-webkit-slider-thumb {
-      width: 17px;
-      height: 17px;
-      border-width: 2.5px;
-    }
-
-    body.sim-landscape .step-grid {
-      gap: 5px;
-    }
-
-    body.sim-landscape .step-btn {
-      padding: 3.5px 0;
-      font-size: 11px;
-      border-radius: 7px;
-    }
-
-    body.sim-landscape #detailsSection {
-      display: none !important;
-    }
-
-    /* Native Mobile Landscape Hardware Orientation */
-    @media (orientation: landscape) and (max-height: 580px) {
+    @media (orientation: landscape) and (max-height: 560px) {
       header {
         position: relative;
       }
@@ -798,17 +620,14 @@
         padding: 3px 9px;
         font-size: 11px;
       }
-      #btnSimLandscape {
-        display: none;
-      }
 
       .sim-frame-wrap {
-        max-width: 100% !important;
-        height: auto !important;
-        margin: 0 !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
       }
 
       .container {
@@ -957,13 +776,12 @@
             <circle cx="12" cy="12" r="10"></circle>
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
           </svg>
-          <span id="txtTitle">Vector Dial 方位角檢核器</span>
+          <span id="txtTitle">Vector Dial Azimuth Check</span>
         </div>
         <div class="brand-sub" id="txtSubtitle">MODE 6.2 | UN-DAMPED (&gt;12 KT)</div>
       </div>
       <div class="header-actions">
-        <button class="btn-pill" id="btnSimLandscape" type="button" aria-pressed="false">📱 <span id="txtSimLand">模擬橫屏</span></button>
-        <button class="btn-pill accent" id="btnInstall" type="button">📲 <span id="txtInstall">安裝 App</span></button>
+        <button class="btn-pill accent" id="btnInstall" type="button">📲 <span id="txtInstall">Install App</span></button>
         <button class="btn-pill" id="btnLang" type="button">EN / 繁中</button>
       </div>
     </div>
@@ -976,7 +794,7 @@
     </div>
   </header>
 
-  <!-- Preview Frame Wrapper (Adapts to Phone Landscape Frame when body.sim-landscape is active) -->
+  <!-- Main Content Wrapper -->
   <div class="sim-frame-wrap">
     <main class="container">
       <!-- Left Column (Portrait Top + Desktop Sticky + Mobile Landscape Left Column) -->
@@ -984,20 +802,20 @@
         <!-- Configuration Mode Selector (Shown in Portrait & Desktop) -->
         <section class="card portrait-mode-card">
           <div class="section-label">
-            <span id="lblModeCount">組態模式 (MODE)</span>
+            <span id="lblModeCount">CONFIGURATION MODE</span>
             <span style="font-family:monospace;color:#5A329E;font-weight:800;" id="lblSectorSpec">TYPE-A (4-ZONE)</span>
           </div>
           <div class="mode-grid">
             <button type="button" class="mode-btn active" data-mode="1">
-              <span class="m-main" id="btnMode1">模式 1</span>
+              <span class="m-main" id="btnMode1">Mode 1</span>
               <span class="m-sub">TYPE-A</span>
             </button>
             <button type="button" class="mode-btn" data-mode="2">
-              <span class="m-main" id="btnMode2">模式 2</span>
+              <span class="m-main" id="btnMode2">Mode 2</span>
               <span class="m-sub">TYPE-B</span>
             </button>
             <button type="button" class="mode-btn" data-mode="3">
-              <span class="m-main" id="btnMode3">模式 3</span>
+              <span class="m-main" id="btnMode3">Mode 3</span>
               <span class="m-sub">TYPE-A</span>
             </button>
           </div>
@@ -1011,11 +829,11 @@
             <div class="bulb green" id="bulbGreen"></div>
           </div>
           <div class="status-info">
-            <div class="status-title" id="statusTitle">綠區安全 · 可執行作業</div>
-            <div class="status-sub" id="statusSub">相對偏差 +1° | 安全區</div>
+            <div class="status-title" id="statusTitle">GREEN · SAFE TO OPERATE</div>
+            <div class="status-sub" id="statusSub">Offset +1° | Safe Zone</div>
           </div>
           <button type="button" class="btn-pill" id="btnScrollDetails">
-            <span id="txtDetailsBtn">明細 ↓</span>
+            <span id="txtDetailsBtn">Details ↓</span>
           </button>
         </section>
 
@@ -1089,28 +907,28 @@
           </div>
 
           <div class="legend-bar">
-            <div class="legend-item"><span class="dot" style="background:#5A329E;"></span><span id="legTurret">主指針 A (可拖曳)</span></div>
-            <div class="legend-item"><span class="dot" style="background:#0284C7;"></span><span id="legStream">基準流向 V (可拖曳)</span></div>
-            <div class="legend-item"><span class="dot" style="background:#D97706;"></span><span id="legCarrier">載具航向 H (可拖曳)</span></div>
+            <div class="legend-item"><span class="dot" style="background:#5A329E;"></span><span id="legTurret">Pointer A (Drag)</span></div>
+            <div class="legend-item"><span class="dot" style="background:#0284C7;"></span><span id="legStream">Vector V (Drag)</span></div>
+            <div class="legend-item"><span class="dot" style="background:#D97706;"></span><span id="legCarrier">Heading H (Drag)</span></div>
           </div>
         </section>
       </div>
 
       <!-- Right Column: (Compact Mode Bar in Mobile Landscape) + 3 Parameter Cards + Bottom Telemetry -->
       <div class="right-pane">
-        <!-- Compact Mode Selector (Visible ONLY in Mobile Landscape / Simulated Landscape) -->
+        <!-- Compact Mode Selector (Visible ONLY in Mobile Landscape) -->
         <section class="card landscape-mode-card">
           <div class="mode-grid">
             <button type="button" class="mode-btn active" data-mode="1">
-              <span class="m-main" id="btnMode1Land">模式 1</span>
+              <span class="m-main" id="btnMode1Land">Mode 1</span>
               <span class="m-sub">TYPE-A</span>
             </button>
             <button type="button" class="mode-btn" data-mode="2">
-              <span class="m-main" id="btnMode2Land">模式 2</span>
+              <span class="m-main" id="btnMode2Land">Mode 2</span>
               <span class="m-sub">TYPE-B</span>
             </button>
             <button type="button" class="mode-btn" data-mode="3">
-              <span class="m-main" id="btnMode3Land">模式 3</span>
+              <span class="m-main" id="btnMode3Land">Mode 3</span>
               <span class="m-sub">TYPE-A</span>
             </button>
           </div>
@@ -1121,11 +939,11 @@
           <div class="ctrl-header">
             <div class="ctrl-title">
               <span style="color:#5A329E;">●</span>
-              <span id="lblTurret">主指針 A (Primary Pointer)</span>
+              <span id="lblTurret">Pointer A (Primary Pointer)</span>
             </div>
             <div class="ctrl-right">
               <button type="button" class="btn-pill" id="btnAlignStern" style="font-size:11px;padding:4px 8px;">
-                <span id="txtSternBtn">對齊載具 -180°</span>
+                <span id="txtSternBtn">Align H -180°</span>
               </button>
               <label class="num-input-wrap purple" aria-label="Primary Pointer A Degrees">
                 <input type="number" class="deg-input" id="numTurret" min="0" max="359" inputmode="numeric" value="149" style="color:#5A329E;" />
@@ -1147,7 +965,7 @@
           <div class="ctrl-header">
             <div class="ctrl-title">
               <span style="color:#0284C7;">●</span>
-              <span id="lblStream">基準流向 V (Reference Vector)</span>
+              <span id="lblStream">Vector V (Reference Vector)</span>
             </div>
             <div class="ctrl-right">
               <label class="num-input-wrap cyan" aria-label="Reference Vector V Degrees">
@@ -1170,7 +988,7 @@
           <div class="ctrl-header">
             <div class="ctrl-title">
               <span style="color:#D97706;">●</span>
-              <span id="lblCarrier">載具航向 H (Carrier Heading)</span>
+              <span id="lblCarrier">Heading H (Carrier Heading)</span>
             </div>
             <div class="ctrl-right">
               <label class="num-input-wrap amber" aria-label="Carrier Heading H Degrees">
@@ -1191,27 +1009,27 @@
         <!-- Bottom Telemetry & Protocol Details Card (Hidden in Mobile Landscape) -->
         <section class="card" id="detailsSection">
           <div class="section-label">
-            <span id="lblTelemetry">計算明細與容許方位區間 (SUMMARY)</span>
+            <span id="lblTelemetry">SUMMARY &amp; SAFE AZIMUTH SECTORS</span>
           </div>
 
           <div class="telemetry-grid">
             <div class="tele-box">
-              <div class="tele-k" id="tkTurret">主指針 A / 基準流向 V</div>
+              <div class="tele-k" id="tkTurret">Pointer A / Vector V</div>
               <div class="tele-v" id="tvAngles">149° / 150°</div>
             </div>
             <div class="tele-box">
-              <div class="tele-k" id="tkOffset">相對偏差角 (逆時針為+)</div>
+              <div class="tele-k" id="tkOffset">Relative Offset (CCW is +)</div>
               <div class="tele-v" id="tvOffset">+1°</div>
             </div>
           </div>
 
           <div class="zone-list">
             <div class="zone-row">
-              <span style="color:#129A58;font-weight:800;" id="lblGreenRange">🟢 綠區安全方位 (0°~359°)：</span>
+              <span style="color:#129A58;font-weight:800;" id="lblGreenRange">🟢 Green Safe Sector (0°~359°):</span>
               <span style="font-family:monospace;font-weight:800;" id="valGreenRange">120° ~ 180°</span>
             </div>
             <div class="zone-row">
-              <span style="color:#B45309;font-weight:800;" id="lblYellowRange">🟡 黃區待機方位 (0°~359°)：</span>
+              <span style="color:#B45309;font-weight:800;" id="lblYellowRange">🟡 Yellow Standby Sector (0°~359°):</span>
               <span style="font-family:monospace;font-weight:800;" id="valYellowRange">240° ~ 060°</span>
             </div>
           </div>
@@ -1226,13 +1044,13 @@
   <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong style="font-size:16px;color:#23143E;" id="modTitle">📲 加入手機主畫面 (離線模式)</strong>
+        <strong style="font-size:16px;color:#23143E;" id="modTitle">📲 Add to Home Screen (Offline)</strong>
         <button type="button" class="btn-pill" id="btnCloseModal">✕</button>
       </div>
       <div style="font-size:13px;color:#473D5C;line-height:1.6;" id="modBody">
-        <p style="margin-top:0;">本工具內建離線快取引擎，加入手機主畫面後即使處於無訊號區域亦可全螢幕運作：</p>
-        <p><strong>iPhone / iPad (Safari)：</strong><br>點擊底部「分享」圖示 ➔ 選擇「加入主畫面」➔ 點擊右上角「新增」。</p>
-        <p style="margin-bottom:0;"><strong>Android (Chrome)：</strong><br>點擊右上角「⋮」選單 ➔ 選擇「加到主畫面」或「安裝應用程式」。</p>
+        <p style="margin-top:0;">Built-in offline cache allows full-screen execution without network signal:</p>
+        <p><strong>iPhone / iPad (Safari):</strong><br>Tap Share icon ➔ "Add to Home Screen" ➔ Tap "Add".</p>
+        <p style="margin-bottom:0;"><strong>Android (Chrome):</strong><br>Tap "⋮" menu ➔ "Add to Home screen" or "Install app".</p>
       </div>
     </div>
   </div>
@@ -1247,15 +1065,14 @@
 
     (function () {
       // =======================================================================
-      // 1. Application State & Bilingual Strings
+      // 1. Application State & Bilingual Strings (Default: English)
       // =======================================================================
       var state = {
-        lang: "zh",
+        lang: "en",
         mode: 1,
         turret: 149,  // Primary Pointer A
         stream: 150,  // Reference Vector V
         carrier: 329, // Carrier Heading H
-        simLandscape: false,
         dragging: null,
         dragStartPointerDeg: 0,
         dragStartValueDeg: 0
@@ -1265,8 +1082,6 @@
         zh: {
           title: "Vector Dial 方位角檢核器",
           subtitle: "MODE 6.2 | UN-DAMPED (>12 KT)",
-          simLandOff: "模擬橫屏",
-          simLandOn: "還原視窗",
           install: "安裝 App",
           modeCount: "組態模式 (MODE)",
           mode1: "模式 1",
@@ -1305,8 +1120,6 @@
         en: {
           title: "Vector Dial Azimuth Check",
           subtitle: "MODE 6.2 | UN-DAMPED (>12 KT)",
-          simLandOff: "Landscape Sim",
-          simLandOn: "Restore View",
           install: "Install App",
           modeCount: "CONFIGURATION MODE",
           mode1: "Mode 1",
@@ -1340,7 +1153,7 @@
           proto2Safe: "<strong>[Mode 2 Protocol]</strong>: Load Axis 2 only if Green/Yellow zone can be maintained (note CCW +110° to +150° Red wedge). Release locks and align to safe zone.",
           proto3: "<strong>[Mode 3 Protocol]</strong>: Release locks and align Pointer A into <strong>Green or Yellow zone</strong> (avoid Red zones). Maintain continuous sensor & visual monitoring.",
           modTitle: "📲 Add to Home Screen (Offline)",
-          modBody: "<p style=\"margin-top:0;\">Built-in offline cache allows full-screen execution without network signal:</p><p><strong>iPhone / iPad (Safari)：</strong><br>Tap Share icon ➔ \"Add to Home Screen\" ➔ Tap \"Add\".</p><p style=\"margin-bottom:0;\"><strong>Android (Chrome)：</strong><br>Tap \"⋮\" menu ➔ \"Add to Home screen\" or \"Install app\".</p>"
+          modBody: "<p style=\"margin-top:0;\">Built-in offline cache allows full-screen execution without network signal:</p><p><strong>iPhone / iPad (Safari):</strong><br>Tap Share icon ➔ \"Add to Home Screen\" ➔ Tap \"Add\".</p><p style=\"margin-bottom:0;\"><strong>Android (Chrome):</strong><br>Tap \"⋮\" menu ➔ \"Add to Home screen\" or \"Install app\".</p>"
         }
       };
 
@@ -1494,9 +1307,9 @@
         var offset = getSignedOffset(state.turret, state.stream);
         var zone = evaluateZone(state.mode, offset);
 
+        document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
         document.getElementById("txtTitle").textContent = t.title;
         document.getElementById("txtSubtitle").textContent = t.subtitle;
-        document.getElementById("txtSimLand").textContent = state.simLandscape ? t.simLandOn : t.simLandOff;
         document.getElementById("txtInstall").textContent = t.install;
         document.getElementById("lblModeCount").textContent = t.modeCount;
         document.getElementById("btnMode1").textContent = t.mode1;
@@ -1521,18 +1334,6 @@
         document.getElementById("lblYellowRange").textContent = t.lblYellowRange;
         document.getElementById("modTitle").textContent = t.modTitle;
         document.getElementById("modBody").innerHTML = t.modBody;
-
-        // Simulated Landscape Toggle State
-        var btnSim = document.getElementById("btnSimLandscape");
-        if (state.simLandscape) {
-          document.body.classList.add("sim-landscape");
-          btnSim.classList.add("sim-active");
-          btnSim.setAttribute("aria-pressed", "true");
-        } else {
-          document.body.classList.remove("sim-landscape");
-          btnSim.classList.remove("sim-active");
-          btnSim.setAttribute("aria-pressed", "false");
-        }
 
         var modeBtns = document.querySelectorAll(".mode-btn");
         for (var i = 0; i < modeBtns.length; i++) {
@@ -1747,11 +1548,6 @@
       }
 
       function bindEvents() {
-        document.getElementById("btnSimLandscape").addEventListener("click", function () {
-          state.simLandscape = !state.simLandscape;
-          updateUI(false);
-        });
-
         var modeBtns = document.querySelectorAll(".mode-btn");
         for (var i = 0; i < modeBtns.length; i++) {
           (function (btn) {
