@@ -9,29 +9,29 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Vector Dial" />
-  <title>Vector Dial // TESTING ONLY</title>
+  <title>Vector Dial // 方位角檢核器</title>
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="pwa-manifest" rel="manifest" />
   <style>
     /* =========================================================================
-       1. Brand Proportional Color System & Clean White Canvas (Offline CSS)
-       Canvas: Pure White (#FFFFFF) & Soft Off-White (#F7F7FA)
-       Brand Spectrum: Deep Plum #23143E (45%) | Royal Purple #5A329E (25%)
-                       Soft Lavender #A385E0 (20%) | Emerald Green #129A58 (10%)
+       1. High-Contrast Monochrome Grayscale Color System & Clean White Canvas
+       Canvas: Pure White (#FFFFFF) & Soft Off-White (#F4F5F7)
+       Monochrome Spectrum: Charcoal #18181B (45%) | Slate #52525B (25%)
+                            Silver #A1A1AA (20%)   | Light Ash #D4D4D8 (10%)
        ========================================================================= */
     :root {
-      --bg-base: #F7F7FA;
+      --bg-base: #F4F5F7;
       --bg-card: #FFFFFF;
-      --bg-card-inner: #F2F1F8;
-      --border-subtle: #E2E1EC;
-      --text-main: #23143E;
-      --text-muted: #645B78;
-      --plum-deep: #23143E;
-      --purple-royal: #5A329E;
-      --lavender-soft: #A385E0;
-      --emerald-accent: #129A58;
+      --bg-card-inner: #F4F4F5;
+      --border-subtle: #E4E4E7;
+      --text-main: #18181B;
+      --text-muted: #52525B;
+      --charcoal-deep: #18181B;
+      --slate-mid: #52525B;
+      --silver-soft: #A1A1AA;
+      --ash-light: #D4D4D8;
       --amber-carrier: #D97706;
-      --cyan-vector: #0284C7;
+      --blue-vector: #2563EB;
       --green: #129A58;
       --yellow: #EAB308;
       --red: #DC2626;
@@ -58,8 +58,8 @@
       padding: 0;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(163, 133, 224, 0.12) 0%, transparent 42%),
-        radial-gradient(circle at 88% 88%, rgba(18, 154, 88, 0.07) 0%, transparent 40%);
+        radial-gradient(circle at 12% 10%, rgba(161, 161, 170, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(82, 82, 91, 0.08) 0%, transparent 40%);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", "PingFang TC", sans-serif;
       line-height: 1.5;
@@ -67,7 +67,7 @@
       overflow-x: hidden;
     }
 
-    /* Sticky Top Header + 4-Segment Proportional Brand Bar */
+    /* Sticky Top Header + 4-Segment Monochrome Proportional Bar */
     header {
       position: sticky;
       top: 0;
@@ -92,7 +92,7 @@
       font-size: 15.5px;
       font-weight: 800;
       letter-spacing: 0.03em;
-      color: var(--plum-deep);
+      color: var(--charcoal-deep);
       display: flex;
       align-items: center;
       gap: 7px;
@@ -106,17 +106,17 @@
       font-weight: 600;
     }
 
-    /* 4-Segment Brand Proportional Bar: 45% Deep Plum | 25% Royal Purple | 20% Lavender | 10% Emerald */
+    /* 4-Segment Monochrome Proportional Bar: 45% Charcoal | 25% Slate | 20% Silver | 10% Ash */
     .brand-spectrum-bar {
       display: flex;
       width: 100%;
       height: 4px;
       overflow: hidden;
     }
-    .seg-plum { width: 45%; background-color: var(--plum-deep); }
-    .seg-royal { width: 25%; background-color: var(--purple-royal); }
-    .seg-lavender { width: 20%; background-color: var(--lavender-soft); }
-    .seg-emerald { width: 10%; background-color: var(--emerald-accent); }
+    .seg-charcoal { width: 45%; background-color: var(--charcoal-deep); }
+    .seg-slate { width: 25%; background-color: var(--slate-mid); }
+    .seg-silver { width: 20%; background-color: var(--silver-soft); }
+    .seg-ash { width: 10%; background-color: var(--ash-light); }
 
     .header-actions {
       display: flex;
@@ -129,7 +129,7 @@
     .btn-pill {
       background: var(--bg-card-inner);
       border: 1px solid var(--border-subtle);
-      color: var(--plum-deep);
+      color: var(--charcoal-deep);
       font-size: 12px;
       font-weight: 700;
       padding: 6px 11px;
@@ -145,16 +145,9 @@
     }
 
     .btn-pill.accent {
-      border-color: rgba(90, 50, 158, 0.35);
-      color: var(--purple-royal);
-      background: rgba(163, 133, 224, 0.16);
-    }
-
-    .btn-pill.sim-active {
-      background: var(--plum-deep);
-      color: #FFFFFF;
-      border-color: var(--plum-deep);
-      box-shadow: 0 3px 10px rgba(35, 20, 62, 0.25);
+      border-color: rgba(82, 82, 91, 0.35);
+      color: var(--charcoal-deep);
+      background: rgba(212, 212, 216, 0.38);
     }
 
     /* Adaptive Layout: Portrait Single Column / Desktop Dual-Pane */
@@ -194,7 +187,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 14px;
-      box-shadow: 0 4px 16px rgba(35, 20, 62, 0.05);
+      box-shadow: 0 4px 16px rgba(24, 24, 27, 0.05);
     }
 
     .section-label {
@@ -231,22 +224,22 @@
       display: block;
       font-size: 14px;
       font-weight: 800;
-      color: var(--plum-deep);
+      color: var(--charcoal-deep);
     }
 
     .mode-btn .m-sub {
       display: block;
       font-size: 10px;
       font-weight: 600;
-      opacity: 0.8;
+      opacity: 0.85;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .mode-btn.active {
-      background: var(--plum-deep);
-      border-color: var(--plum-deep);
+      background: var(--charcoal-deep);
+      border-color: var(--charcoal-deep);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(35, 20, 62, 0.22);
+      box-shadow: 0 4px 12px rgba(24, 24, 27, 0.22);
     }
 
     .mode-btn.active .m-main {
@@ -254,7 +247,7 @@
     }
 
     .mode-btn.active .m-sub {
-      color: #D8CCF2;
+      color: #D4D4D8;
     }
 
     .landscape-mode-card {
@@ -275,10 +268,10 @@
     .traffic-box {
       display: flex;
       gap: 7px;
-      background: var(--plum-deep);
+      background: var(--charcoal-deep);
       padding: 7px 10px;
       border-radius: 999px;
-      border: 1px solid #382361;
+      border: 1px solid #3F3F46;
       flex-shrink: 0;
     }
 
@@ -286,7 +279,7 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #423163;
+      background: #3F3F46;
       transition: all 0.2s ease;
     }
 
@@ -346,8 +339,8 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      background: var(--plum-deep);
-      border: 1.5px solid var(--lavender-soft);
+      background: var(--charcoal-deep);
+      border: 1.5px solid var(--silver-soft);
       color: #FFFFFF;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
@@ -357,7 +350,7 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.15s;
-      box-shadow: 0 4px 12px rgba(35, 20, 62, 0.25);
+      box-shadow: 0 4px 12px rgba(24, 24, 27, 0.25);
       z-index: 5;
     }
 
@@ -401,7 +394,7 @@
     .ctrl-title {
       font-size: 14px;
       font-weight: 800;
-      color: var(--plum-deep);
+      color: var(--charcoal-deep);
       display: flex;
       align-items: center;
       gap: 7px;
@@ -424,14 +417,14 @@
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .num-input-wrap.purple:focus-within {
-      border-color: var(--purple-royal);
-      box-shadow: 0 0 0 2.5px rgba(90, 50, 158, 0.18);
+    .num-input-wrap.charcoal:focus-within {
+      border-color: var(--charcoal-deep);
+      box-shadow: 0 0 0 2.5px rgba(24, 24, 27, 0.16);
     }
 
-    .num-input-wrap.cyan:focus-within {
-      border-color: var(--cyan-vector);
-      box-shadow: 0 0 0 2.5px rgba(2, 132, 199, 0.18);
+    .num-input-wrap.blue:focus-within {
+      border-color: var(--blue-vector);
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.18);
     }
 
     .num-input-wrap.amber:focus-within {
@@ -471,7 +464,7 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: #E4DFF2;
+      background: #E4E4E7;
       outline: none;
       margin: 8px 0 12px;
     }
@@ -483,9 +476,17 @@
       height: 24px;
       border-radius: 50%;
       background: #FFFFFF;
-      border: 3.5px solid var(--purple-royal);
+      border: 3.5px solid var(--charcoal-deep);
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(35, 20, 62, 0.25);
+      box-shadow: 0 2px 8px rgba(24, 24, 27, 0.25);
+    }
+
+    #rngStream::-webkit-slider-thumb {
+      border-color: var(--blue-vector);
+    }
+
+    #rngCarrier::-webkit-slider-thumb {
+      border-color: var(--amber-carrier);
     }
 
     .step-grid {
@@ -497,7 +498,7 @@
     .step-btn {
       background: var(--bg-card-inner);
       border: 1px solid var(--border-subtle);
-      color: var(--plum-deep);
+      color: var(--charcoal-deep);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
       font-weight: 700;
@@ -508,7 +509,7 @@
     }
 
     .step-btn:active {
-      background: #E4DFF2;
+      background: #E4E4E7;
       transform: scale(0.97);
     }
 
@@ -537,7 +538,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 14px;
       font-weight: 800;
-      color: var(--plum-deep);
+      color: var(--charcoal-deep);
       margin-top: 2px;
     }
 
@@ -556,16 +557,16 @@
       justify-content: space-between;
       gap: 8px;
       padding: 4px 0;
-      color: var(--plum-deep);
+      color: var(--charcoal-deep);
     }
 
     .protocol-box {
-      background: #F4F2FA;
-      border-left: 3.5px solid var(--purple-royal);
+      background: #F4F4F5;
+      border-left: 3.5px solid var(--charcoal-deep);
       padding: 10px 12px;
       border-radius: 8px;
       font-size: 12.5px;
-      color: var(--plum-deep);
+      color: var(--charcoal-deep);
       line-height: 1.55;
     }
 
@@ -573,7 +574,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(35, 20, 62, 0.55);
+      background: rgba(24, 24, 27, 0.55);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       display: none;
@@ -594,16 +595,16 @@
       max-width: 400px;
       width: 100%;
       padding: 20px;
-      box-shadow: 0 16px 40px rgba(35, 20, 62, 0.22);
+      box-shadow: 0 16px 40px rgba(24, 24, 27, 0.22);
     }
 
     /* =========================================================================
-       2. NATIVE MOBILE LANDSCAPE MODE
+       2. Native Mobile Landscape Hardware Orientation (Dual-Pane Compact)
        - Left Column (45%): Top Traffic Light Card + Bottom Auto-Scaled Dial
        - Right Column (55%): Compact Mode 1/2/3 + 3 Parameter Cards
        - Bottom Details (#detailsSection) & Legend Bar omitted
        ========================================================================= */
-    @media (orientation: landscape) and (max-height: 560px) {
+    @media (orientation: landscape) and (max-height: 580px) {
       header {
         position: relative;
       }
@@ -619,15 +620,6 @@
       .btn-pill {
         padding: 3px 9px;
         font-size: 11px;
-      }
-
-      .sim-frame-wrap {
-        max-width: 100%;
-        height: auto;
-        margin: 0;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
       }
 
       .container {
@@ -772,7 +764,7 @@
     <div class="header-inner">
       <div>
         <div class="brand-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A329E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
           </svg>
@@ -785,269 +777,266 @@
         <button class="btn-pill" id="btnLang" type="button">EN / 繁中</button>
       </div>
     </div>
-    <!-- 4-Segment Brand Proportional Bar: Deep Plum 45% | Royal Purple 25% | Lavender 20% | Emerald 10% -->
+    <!-- 4-Segment Monochrome Proportional Bar: Charcoal 45% | Slate 25% | Silver 20% | Ash 10% -->
     <div class="brand-spectrum-bar" aria-hidden="true">
-      <div class="seg-plum"></div>
-      <div class="seg-royal"></div>
-      <div class="seg-lavender"></div>
-      <div class="seg-emerald"></div>
+      <div class="seg-charcoal"></div>
+      <div class="seg-slate"></div>
+      <div class="seg-silver"></div>
+      <div class="seg-ash"></div>
     </div>
   </header>
 
-  <!-- Main Content Wrapper -->
-  <div class="sim-frame-wrap">
-    <main class="container">
-      <!-- Left Column (Portrait Top + Desktop Sticky + Mobile Landscape Left Column) -->
-      <div class="left-pane">
-        <!-- Configuration Mode Selector (Shown in Portrait & Desktop) -->
-        <section class="card portrait-mode-card">
-          <div class="section-label">
-            <span id="lblModeCount">CONFIGURATION MODE</span>
-            <span style="font-family:monospace;color:#5A329E;font-weight:800;" id="lblSectorSpec">TYPE-A (4-ZONE)</span>
-          </div>
-          <div class="mode-grid">
-            <button type="button" class="mode-btn active" data-mode="1">
-              <span class="m-main" id="btnMode1">Mode 1</span>
-              <span class="m-sub">TYPE-A</span>
-            </button>
-            <button type="button" class="mode-btn" data-mode="2">
-              <span class="m-main" id="btnMode2">Mode 2</span>
-              <span class="m-sub">TYPE-B</span>
-            </button>
-            <button type="button" class="mode-btn" data-mode="3">
-              <span class="m-main" id="btnMode3">Mode 3</span>
-              <span class="m-sub">TYPE-A</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Three-Bulb Traffic Light Status Card (Top-Left in Mobile Landscape) -->
-        <section class="card status-card" id="statusCard">
-          <div class="traffic-box">
-            <div class="bulb red" id="bulbRed"></div>
-            <div class="bulb yellow" id="bulbYellow"></div>
-            <div class="bulb green" id="bulbGreen"></div>
-          </div>
-          <div class="status-info">
-            <div class="status-title" id="statusTitle">GREEN · SAFE TO OPERATE</div>
-            <div class="status-sub" id="statusSub">Offset +1° | Safe Zone</div>
-          </div>
-          <button type="button" class="btn-pill" id="btnScrollDetails">
-            <span id="txtDetailsBtn">Details ↓</span>
+  <main class="container">
+    <!-- Left Column (Portrait Top + Desktop Sticky + Mobile Landscape Left Column) -->
+    <div class="left-pane">
+      <!-- Configuration Mode Selector (Shown in Portrait & Desktop) -->
+      <section class="card portrait-mode-card">
+        <div class="section-label">
+          <span id="lblModeCount">CONFIGURATION MODE</span>
+          <span style="font-family:monospace;color:#18181B;font-weight:800;" id="lblSectorSpec">TYPE-A (4-ZONE)</span>
+        </div>
+        <div class="mode-grid">
+          <button type="button" class="mode-btn active" data-mode="1">
+            <span class="m-main" id="btnMode1">Mode 1</span>
+            <span class="m-sub">TYPE-A</span>
           </button>
-        </section>
+          <button type="button" class="mode-btn" data-mode="2">
+            <span class="m-main" id="btnMode2">Mode 2</span>
+            <span class="m-sub">TYPE-B</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="3">
+            <span class="m-main" id="btnMode3">Mode 3</span>
+            <span class="m-sub">TYPE-A</span>
+          </button>
+        </div>
+      </section>
 
-        <!-- Interactive SVG Radar Dial (Bottom-Left in Mobile Landscape) -->
-        <section class="card dial-card-landscape">
-          <div class="radar-wrap" id="radarWrap">
-            <div class="hud-badge" id="hudBadge">A: 149°</div>
-            <svg id="radarSvg" viewBox="-225 -225 450 450">
-              <defs>
-                <radialGradient id="dialBg" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="82%" stop-color="#F7F6FC" />
-                  <stop offset="100%" stop-color="#ECE9F6" />
-                </radialGradient>
-              </defs>
+      <!-- Three-Bulb Traffic Light Status Card (Top-Left in Mobile Landscape) -->
+      <section class="card status-card" id="statusCard">
+        <div class="traffic-box">
+          <div class="bulb red" id="bulbRed"></div>
+          <div class="bulb yellow" id="bulbYellow"></div>
+          <div class="bulb green" id="bulbGreen"></div>
+        </div>
+        <div class="status-info">
+          <div class="status-title" id="statusTitle">GREEN · SAFE TO OPERATE</div>
+          <div class="status-sub" id="statusSub">Offset -1° | Safe Zone</div>
+        </div>
+        <button type="button" class="btn-pill" id="btnScrollDetails">
+          <span id="txtDetailsBtn">Details ↓</span>
+        </button>
+      </section>
 
-              <!-- Clean Light Compass Circle & Soft Lavender Guide Rings -->
-              <circle cx="0" cy="0" r="185" fill="url(#dialBg)" stroke="#23143E" stroke-width="2.2" />
-              <circle cx="0" cy="0" r="154" fill="none" stroke="#D97706" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4" />
-              <circle cx="0" cy="0" r="136" fill="none" stroke="#A385E0" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="2 4" />
-              <circle cx="0" cy="0" r="90" fill="none" stroke="#A385E0" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="2 4" />
+      <!-- Interactive SVG Radar Dial (Bottom-Left in Mobile Landscape) -->
+      <section class="card dial-card-landscape">
+        <div class="radar-wrap" id="radarWrap">
+          <div class="hud-badge" id="hudBadge">A: 149°</div>
+          <svg id="radarSvg" viewBox="-225 -225 450 450">
+            <defs>
+              <radialGradient id="dialBg" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="82%" stop-color="#FAFAFA" />
+                <stop offset="100%" stop-color="#F4F4F5" />
+              </radialGradient>
+            </defs>
 
-              <!-- Dynamic Risk Sectors Layer (Anchored to Vector V) -->
-              <g id="sectorLayer"></g>
+            <!-- Clean Light Compass Circle & Neutral Gray Guide Rings -->
+            <circle cx="0" cy="0" r="185" fill="url(#dialBg)" stroke="#18181B" stroke-width="2.2" />
+            <circle cx="0" cy="0" r="154" fill="none" stroke="#D97706" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4" />
+            <circle cx="0" cy="0" r="136" fill="none" stroke="#A1A1AA" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="2 4" />
+            <circle cx="0" cy="0" r="90" fill="none" stroke="#A1A1AA" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="2 4" />
 
-              <!-- Static Compass Ticks & Cardinal Labels Layer -->
-              <g id="tickLayer"></g>
+            <!-- Dynamic Risk Sectors Layer (Anchored to Pointer A / Nacelle, CCW is +) -->
+            <g id="sectorLayer"></g>
 
-              <!-- Layer 1 (Bottom): Carrier / Vessel Hull (Heading H, Bow y=-178 to Stern y=-48, Total 130px) -->
-              <g id="carrierGroup" style="cursor:grab;">
-                <g id="carrierVisual">
-                  <!-- Generous Transparent Touch Hitbox Spanning Entire Elongated Hull -->
-                  <rect x="-26" y="-182" width="52" height="140" fill="transparent" />
-                  <!-- Subtle Light-Mode Drop Shadow -->
-                  <polygon points="0,-168 15,-144 15,-56 10,-48 -10,-48 -15,-56 -15,-144" fill="rgba(35,20,62,0.14)" transform="translate(2, 2)" />
-                  <!-- Main Elongated Vessel Hull (Bow tip at y=-178, flat Stern extended down to y=-48 near center hub) -->
-                  <polygon points="0,-168 15,-144 15,-56 10,-48 -10,-48 -15,-56 -15,-144" fill="#F59E0B" stroke="#78350F" stroke-width="1.8" stroke-linejoin="round" />
-                  <!-- Sharp High-Contrast Bow Triangle Pointer -->
-                  <polygon points="0,-168 11,-146 -11,-146" fill="#FEF3C7" stroke="#78350F" stroke-width="1" />
-                  <line x1="0" y1="-168" x2="0" y2="-178" stroke="#B45309" stroke-width="2.6" stroke-linecap="round" />
-                  <!-- Elongated Deck & Cargo Hold Grid Lines -->
-                  <rect x="-8" y="-138" width="16" height="80" rx="2.5" fill="#B45309" stroke="#FEF3C7" stroke-width="1.1" />
-                  <line x1="-8" y1="-118" x2="8" y2="-118" stroke="#FEF3C7" stroke-width="1" />
-                  <line x1="-8" y1="-98" x2="8" y2="-98" stroke="#FEF3C7" stroke-width="1" />
-                  <line x1="-8" y1="-78" x2="8" y2="-78" stroke="#FEF3C7" stroke-width="1" />
-                  <!-- Flat Stern Bridge Accent -->
-                  <rect x="-10" y="-55" width="20" height="5" rx="1.5" fill="#23143E" opacity="0.85" />
-                </g>
+            <!-- Static Compass Ticks & Cardinal Labels Layer -->
+            <g id="tickLayer"></g>
+
+            <!-- Layer 1 (Bottom): Carrier / Vessel Hull (Heading H, Amber Palette, Bow y=-178 to Stern y=-48) -->
+            <g id="carrierGroup" style="cursor:grab;">
+              <g id="carrierVisual">
+                <!-- Generous Transparent Touch Hitbox Spanning Entire Elongated Hull -->
+                <rect x="-26" y="-182" width="52" height="140" fill="transparent" />
+                <!-- Subtle Light-Mode Drop Shadow -->
+                <polygon points="0,-168 15,-144 15,-56 10,-48 -10,-48 -15,-56 -15,-144" fill="rgba(24,24,27,0.14)" transform="translate(2, 2)" />
+                <!-- Main Elongated Vessel Hull (Bow tip at y=-178, flat Stern extended down to y=-48 near center hub) -->
+                <polygon points="0,-168 15,-144 15,-56 10,-48 -10,-48 -15,-56 -15,-144" fill="#F59E0B" stroke="#78350F" stroke-width="1.8" stroke-linejoin="round" />
+                <!-- Sharp High-Contrast Bow Triangle Pointer -->
+                <polygon points="0,-168 11,-146 -11,-146" fill="#FEF3C7" stroke="#78350F" stroke-width="1" />
+                <line x1="0" y1="-168" x2="0" y2="-178" stroke="#B45309" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Elongated Deck & Cargo Hold Grid Lines -->
+                <rect x="-8" y="-138" width="16" height="80" rx="2.5" fill="#B45309" stroke="#FEF3C7" stroke-width="1.1" />
+                <line x1="-8" y1="-118" x2="8" y2="-118" stroke="#FEF3C7" stroke-width="1" />
+                <line x1="-8" y1="-98" x2="8" y2="-98" stroke="#FEF3C7" stroke-width="1" />
+                <line x1="-8" y1="-78" x2="8" y2="-78" stroke="#FEF3C7" stroke-width="1" />
+                <!-- Flat Stern Bridge Accent -->
+                <rect x="-10" y="-55" width="20" height="5" rx="1.5" fill="#18181B" opacity="0.85" />
               </g>
+            </g>
 
-              <!-- Layer 2 (Middle): Reference Vector V (Ocean Blue, Draggable Handle at y=-198) -->
-              <g id="streamGroup" style="cursor:grab;">
-                <rect x="-22" y="-218" width="44" height="175" fill="transparent" />
-                <line x1="0" y1="-185" x2="0" y2="-48" stroke="#0284C7" stroke-width="2.6" stroke-dasharray="5 4" />
-                <polygon points="0,-42 -7,-56 7,-56" fill="#0284C7" />
-                <circle cx="0" cy="-198" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.2" />
-                <text x="0" y="-194" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="monospace">V</text>
-              </g>
+            <!-- Layer 2 (Middle): Reference Vector V / Wind (Royal Blue #2563EB, Draggable Handle at y=-198) -->
+            <g id="streamGroup" style="cursor:grab;">
+              <rect x="-22" y="-218" width="44" height="175" fill="transparent" />
+              <line x1="0" y1="-185" x2="0" y2="-48" stroke="#2563EB" stroke-width="2.6" stroke-dasharray="5 4" />
+              <polygon points="0,-42 -7,-56 7,-56" fill="#2563EB" />
+              <circle cx="0" cy="-198" r="15" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.2" />
+              <text x="0" y="-194" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="monospace">V</text>
+            </g>
 
-              <!-- Layer 3 (Topmost): Primary Pointer A (Royal Purple + Deep Plum, Large Ring Handle at y=-134) -->
-              <g id="turretGroup" style="cursor:grab;">
-                <rect x="-24" y="-155" width="48" height="185" fill="transparent" />
-                <line x1="0" y1="0" x2="0" y2="-134" stroke="#5A329E" stroke-width="3.2" />
-                <circle cx="0" cy="-134" r="15" fill="#5A329E" stroke="#FFFFFF" stroke-width="2.4" />
-                <circle cx="0" cy="-134" r="4.5" fill="#FFFFFF" />
-                <rect x="-14" y="-20" width="28" height="40" rx="7" fill="#23143E" stroke="#FFFFFF" stroke-width="2" />
-                <polygon points="0,-38 7,-20 -7,-20" fill="#5A329E" stroke="#23143E" stroke-width="1.5" stroke-linejoin="round" />
-                <circle cx="0" cy="0" r="7" fill="#FFFFFF" stroke="#23143E" stroke-width="2.5" />
-              </g>
-            </svg>
+            <!-- Layer 3 (Topmost): Primary Pointer A / Nacelle (Monochrome Charcoal #18181B, Large Ring Handle at y=-134) -->
+            <g id="turretGroup" style="cursor:grab;">
+              <rect x="-24" y="-155" width="48" height="185" fill="transparent" />
+              <line x1="0" y1="0" x2="0" y2="-134" stroke="#18181B" stroke-width="3.2" />
+              <circle cx="0" cy="-134" r="15" fill="#18181B" stroke="#FFFFFF" stroke-width="2.4" />
+              <circle cx="0" cy="-134" r="4.5" fill="#FFFFFF" />
+              <rect x="-14" y="-20" width="28" height="40" rx="7" fill="#18181B" stroke="#FFFFFF" stroke-width="2" />
+              <polygon points="0,-38 7,-20 -7,-20" fill="#3F3F46" stroke="#18181B" stroke-width="1.5" stroke-linejoin="round" />
+              <circle cx="0" cy="0" r="7" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend-item"><span class="dot" style="background:#18181B;"></span><span id="legTurret">Pointer A (Drag)</span></div>
+          <div class="legend-item"><span class="dot" style="background:#2563EB;"></span><span id="legStream">Vector V (Drag)</span></div>
+          <div class="legend-item"><span class="dot" style="background:#D97706;"></span><span id="legCarrier">Heading H (Drag)</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: (Compact Mode Bar in Mobile Landscape) + 3 Parameter Cards + Bottom Telemetry -->
+    <div class="right-pane">
+      <!-- Compact Mode Selector (Visible ONLY in Mobile Landscape) -->
+      <section class="card landscape-mode-card">
+        <div class="mode-grid">
+          <button type="button" class="mode-btn active" data-mode="1">
+            <span class="m-main" id="btnMode1Land">Mode 1</span>
+            <span class="m-sub">TYPE-A</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="2">
+            <span class="m-main" id="btnMode2Land">Mode 2</span>
+            <span class="m-sub">TYPE-B</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="3">
+            <span class="m-main" id="btnMode3Land">Mode 3</span>
+            <span class="m-sub">TYPE-A</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Control Card 1: Primary Pointer A -->
+      <section class="card ctrl-card">
+        <div class="ctrl-header">
+          <div class="ctrl-title">
+            <span style="color:#18181B;">●</span>
+            <span id="lblTurret">Pointer A (Primary Pointer)</span>
           </div>
-
-          <div class="legend-bar">
-            <div class="legend-item"><span class="dot" style="background:#5A329E;"></span><span id="legTurret">Pointer A (Drag)</span></div>
-            <div class="legend-item"><span class="dot" style="background:#0284C7;"></span><span id="legStream">Vector V (Drag)</span></div>
-            <div class="legend-item"><span class="dot" style="background:#D97706;"></span><span id="legCarrier">Heading H (Drag)</span></div>
-          </div>
-        </section>
-      </div>
-
-      <!-- Right Column: (Compact Mode Bar in Mobile Landscape) + 3 Parameter Cards + Bottom Telemetry -->
-      <div class="right-pane">
-        <!-- Compact Mode Selector (Visible ONLY in Mobile Landscape) -->
-        <section class="card landscape-mode-card">
-          <div class="mode-grid">
-            <button type="button" class="mode-btn active" data-mode="1">
-              <span class="m-main" id="btnMode1Land">Mode 1</span>
-              <span class="m-sub">TYPE-A</span>
+          <div class="ctrl-right">
+            <button type="button" class="btn-pill" id="btnAlignStern" style="font-size:11px;padding:4px 8px;">
+              <span id="txtSternBtn">Align H -180°</span>
             </button>
-            <button type="button" class="mode-btn" data-mode="2">
-              <span class="m-main" id="btnMode2Land">Mode 2</span>
-              <span class="m-sub">TYPE-B</span>
-            </button>
-            <button type="button" class="mode-btn" data-mode="3">
-              <span class="m-main" id="btnMode3Land">Mode 3</span>
-              <span class="m-sub">TYPE-A</span>
-            </button>
+            <label class="num-input-wrap charcoal" aria-label="Primary Pointer A Degrees">
+              <input type="number" class="deg-input" id="numTurret" min="0" max="359" inputmode="numeric" value="149" style="color:#18181B;" />
+              <span class="deg-unit" style="color:#18181B;">°</span>
+            </label>
           </div>
-        </section>
+        </div>
+        <input type="range" id="rngTurret" min="0" max="359" value="149" />
+        <div class="step-grid">
+          <button type="button" class="step-btn" data-target="turret" data-delta="-30">-30°</button>
+          <button type="button" class="step-btn" data-target="turret" data-delta="-1">-1°</button>
+          <button type="button" class="step-btn" data-target="turret" data-delta="1">+1°</button>
+          <button type="button" class="step-btn" data-target="turret" data-delta="30">+30°</button>
+        </div>
+      </section>
 
-        <!-- Control Card 1: Primary Pointer A -->
-        <section class="card ctrl-card">
-          <div class="ctrl-header">
-            <div class="ctrl-title">
-              <span style="color:#5A329E;">●</span>
-              <span id="lblTurret">Pointer A (Primary Pointer)</span>
-            </div>
-            <div class="ctrl-right">
-              <button type="button" class="btn-pill" id="btnAlignStern" style="font-size:11px;padding:4px 8px;">
-                <span id="txtSternBtn">Align H -180°</span>
-              </button>
-              <label class="num-input-wrap purple" aria-label="Primary Pointer A Degrees">
-                <input type="number" class="deg-input" id="numTurret" min="0" max="359" inputmode="numeric" value="149" style="color:#5A329E;" />
-                <span class="deg-unit" style="color:#5A329E;">°</span>
-              </label>
-            </div>
+      <!-- Control Card 2: Reference Vector V (Wind) -->
+      <section class="card ctrl-card">
+        <div class="ctrl-header">
+          <div class="ctrl-title">
+            <span style="color:#2563EB;">●</span>
+            <span id="lblStream">Vector V (Reference Vector)</span>
           </div>
-          <input type="range" id="rngTurret" min="0" max="359" value="149" />
-          <div class="step-grid">
-            <button type="button" class="step-btn" data-target="turret" data-delta="-30">-30°</button>
-            <button type="button" class="step-btn" data-target="turret" data-delta="-1">-1°</button>
-            <button type="button" class="step-btn" data-target="turret" data-delta="1">+1°</button>
-            <button type="button" class="step-btn" data-target="turret" data-delta="30">+30°</button>
+          <div class="ctrl-right">
+            <label class="num-input-wrap blue" aria-label="Reference Vector V Degrees">
+              <input type="number" class="deg-input" id="numStream" min="0" max="359" inputmode="numeric" value="150" style="color:#2563EB;" />
+              <span class="deg-unit" style="color:#2563EB;">°</span>
+            </label>
           </div>
-        </section>
+        </div>
+        <input type="range" id="rngStream" min="0" max="359" value="150" />
+        <div class="step-grid">
+          <button type="button" class="step-btn" data-target="stream" data-delta="-30">-30°</button>
+          <button type="button" class="step-btn" data-target="stream" data-delta="-1">-1°</button>
+          <button type="button" class="step-btn" data-target="stream" data-delta="1">+1°</button>
+          <button type="button" class="step-btn" data-target="stream" data-delta="30">+30°</button>
+        </div>
+      </section>
 
-        <!-- Control Card 2: Reference Vector V -->
-        <section class="card ctrl-card">
-          <div class="ctrl-header">
-            <div class="ctrl-title">
-              <span style="color:#0284C7;">●</span>
-              <span id="lblStream">Vector V (Reference Vector)</span>
-            </div>
-            <div class="ctrl-right">
-              <label class="num-input-wrap cyan" aria-label="Reference Vector V Degrees">
-                <input type="number" class="deg-input" id="numStream" min="0" max="359" inputmode="numeric" value="150" style="color:#0284C7;" />
-                <span class="deg-unit" style="color:#0284C7;">°</span>
-              </label>
-            </div>
+      <!-- Control Card 3: Carrier Heading H -->
+      <section class="card ctrl-card">
+        <div class="ctrl-header">
+          <div class="ctrl-title">
+            <span style="color:#D97706;">●</span>
+            <span id="lblCarrier">Heading H (Carrier Heading)</span>
           </div>
-          <input type="range" id="rngStream" min="0" max="359" value="150" />
-          <div class="step-grid">
-            <button type="button" class="step-btn" data-target="stream" data-delta="-30">-30°</button>
-            <button type="button" class="step-btn" data-target="stream" data-delta="-1">-1°</button>
-            <button type="button" class="step-btn" data-target="stream" data-delta="1">+1°</button>
-            <button type="button" class="step-btn" data-target="stream" data-delta="30">+30°</button>
+          <div class="ctrl-right">
+            <label class="num-input-wrap amber" aria-label="Carrier Heading H Degrees">
+              <input type="number" class="deg-input" id="numCarrier" min="0" max="359" inputmode="numeric" value="329" style="color:#B45309;" />
+              <span class="deg-unit" style="color:#B45309;">°</span>
+            </label>
           </div>
-        </section>
+        </div>
+        <input type="range" id="rngCarrier" min="0" max="359" value="329" />
+        <div class="step-grid">
+          <button type="button" class="step-btn" data-target="carrier" data-delta="-30">-30°</button>
+          <button type="button" class="step-btn" data-target="carrier" data-delta="-1">-1°</button>
+          <button type="button" class="step-btn" data-target="carrier" data-delta="1">+1°</button>
+          <button type="button" class="step-btn" data-target="carrier" data-delta="30">+30°</button>
+        </div>
+      </section>
 
-        <!-- Control Card 3: Carrier Heading H -->
-        <section class="card ctrl-card">
-          <div class="ctrl-header">
-            <div class="ctrl-title">
-              <span style="color:#D97706;">●</span>
-              <span id="lblCarrier">Heading H (Carrier Heading)</span>
-            </div>
-            <div class="ctrl-right">
-              <label class="num-input-wrap amber" aria-label="Carrier Heading H Degrees">
-                <input type="number" class="deg-input" id="numCarrier" min="0" max="359" inputmode="numeric" value="329" style="color:#B45309;" />
-                <span class="deg-unit" style="color:#B45309;">°</span>
-              </label>
-            </div>
-          </div>
-          <input type="range" id="rngCarrier" min="0" max="359" value="329" />
-          <div class="step-grid">
-            <button type="button" class="step-btn" data-target="carrier" data-delta="-30">-30°</button>
-            <button type="button" class="step-btn" data-target="carrier" data-delta="-1">-1°</button>
-            <button type="button" class="step-btn" data-target="carrier" data-delta="1">+1°</button>
-            <button type="button" class="step-btn" data-target="carrier" data-delta="30">+30°</button>
-          </div>
-        </section>
+      <!-- Bottom Telemetry & Protocol Details Card (Hidden in Mobile Landscape) -->
+      <section class="card" id="detailsSection">
+        <div class="section-label">
+          <span id="lblTelemetry">SUMMARY &amp; SAFE AZIMUTH SECTORS</span>
+        </div>
 
-        <!-- Bottom Telemetry & Protocol Details Card (Hidden in Mobile Landscape) -->
-        <section class="card" id="detailsSection">
-          <div class="section-label">
-            <span id="lblTelemetry">SUMMARY &amp; SAFE AZIMUTH SECTORS</span>
+        <div class="telemetry-grid">
+          <div class="tele-box">
+            <div class="tele-k" id="tkTurret">Pointer A / Vector V</div>
+            <div class="tele-v" id="tvAngles">149° / 150°</div>
           </div>
-
-          <div class="telemetry-grid">
-            <div class="tele-box">
-              <div class="tele-k" id="tkTurret">Pointer A / Vector V</div>
-              <div class="tele-v" id="tvAngles">149° / 150°</div>
-            </div>
-            <div class="tele-box">
-              <div class="tele-k" id="tkOffset">Relative Offset (CCW is +)</div>
-              <div class="tele-v" id="tvOffset">+1°</div>
-            </div>
+          <div class="tele-box">
+            <div class="tele-k" id="tkOffset">Relative Offset (CCW from A is +)</div>
+            <div class="tele-v" id="tvOffset">-1°</div>
           </div>
+        </div>
 
-          <div class="zone-list">
-            <div class="zone-row">
-              <span style="color:#129A58;font-weight:800;" id="lblGreenRange">🟢 Green Safe Sector (0°~359°):</span>
-              <span style="font-family:monospace;font-weight:800;" id="valGreenRange">120° ~ 180°</span>
-            </div>
-            <div class="zone-row">
-              <span style="color:#B45309;font-weight:800;" id="lblYellowRange">🟡 Yellow Standby Sector (0°~359°):</span>
-              <span style="font-family:monospace;font-weight:800;" id="valYellowRange">240° ~ 060°</span>
-            </div>
+        <div class="zone-list">
+          <div class="zone-row">
+            <span style="color:#129A58;font-weight:800;" id="lblGreenRange">🟢 Green Safe Sector (0°~359°):</span>
+            <span style="font-family:monospace;font-weight:800;" id="valGreenRange">119° ~ 179°</span>
           </div>
+          <div class="zone-row">
+            <span style="color:#B45309;font-weight:800;" id="lblYellowRange">🟡 Yellow Standby Sector (0°~359°):</span>
+            <span style="font-family:monospace;font-weight:800;" id="valYellowRange">239° ~ 059°</span>
+          </div>
+        </div>
 
-          <div class="protocol-box" id="protocolText"></div>
-        </section>
-      </div>
-    </main>
-  </div>
+        <div class="protocol-box" id="protocolText"></div>
+      </section>
+    </div>
+  </main>
 
   <!-- Install App Modal -->
   <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong style="font-size:16px;color:#23143E;" id="modTitle">📲 Add to Home Screen (Offline)</strong>
+        <strong style="font-size:16px;color:#18181B;" id="modTitle">📲 Add to Home Screen (Offline)</strong>
         <button type="button" class="btn-pill" id="btnCloseModal">✕</button>
       </div>
-      <div style="font-size:13px;color:#473D5C;line-height:1.6;" id="modBody">
+      <div style="font-size:13px;color:#52525B;line-height:1.6;" id="modBody">
         <p style="margin-top:0;">Built-in offline cache allows full-screen execution without network signal:</p>
         <p><strong>iPhone / iPad (Safari):</strong><br>Tap Share icon ➔ "Add to Home Screen" ➔ Tap "Add".</p>
         <p style="margin-bottom:0;"><strong>Android (Chrome):</strong><br>Tap "⋮" menu ➔ "Add to Home screen" or "Install app".</p>
@@ -1070,9 +1059,9 @@
       var state = {
         lang: "en",
         mode: 1,
-        turret: 149,  // Primary Pointer A
-        stream: 150,  // Reference Vector V
-        carrier: 329, // Carrier Heading H
+        turret: 149,  // Primary Pointer A (Nacelle)
+        stream: 150,  // Reference Vector V (Wind)
+        carrier: 329, // Carrier Heading H (Vessel)
         dragging: null,
         dragStartPointerDeg: 0,
         dragStartValueDeg: 0
@@ -1097,7 +1086,7 @@
           lblCarrier: "載具航向 H (Carrier Heading)",
           lblTelemetry: "計算明細與容許方位區間 (SUMMARY)",
           tkTurret: "主指針 A / 基準流向 V",
-          tkOffset: "相對偏差角 (逆時針為+)",
+          tkOffset: "相對偏差角 (以A為準逆時針為+)",
           lblGreenRange: "🟢 綠區安全方位 (0°~359°)：",
           lblYellowRange: "🟡 黃區待機方位 (0°~359°)：",
           statusGreen: "綠區安全 · 可執行作業",
@@ -1112,7 +1101,7 @@
           hudCarrier: "航向 H",
           proto1: "<strong>[模式 1 規範]</strong>：將主軸對齊 6 點鐘方向並解除鎖定，將主指針 A 偏轉至<strong>綠區或黃區</strong>待機，嚴禁停留在紅區。",
           proto2Red: "<strong>[模式 2 警告 — 立即中止]</strong>：目前落入紅區（或無法確保停留在綠/黃區），<strong>嚴禁執行第 2 階段載入！</strong>請退回模式 1 並依 TYPE-A 方位規避。",
-          proto2Safe: "<strong>[模式 2 規範]</strong>：僅在可確保主指針 A 停留在綠區或黃區時才准許載入第 2 軸（注意逆時針 +110°~+150° 為紅區）；載入後解除鎖定並偏轉至安全區。",
+          proto2Safe: "<strong>[模式 2 規範]</strong>：僅在可確保主指針 A 停留在綠區或黃區時才准許載入第 2 軸（注意以A為準逆時針 +110°~+150° 為紅區）；載入後解除鎖定並偏轉至安全區。",
           proto3: "<strong>[模式 3 規範]</strong>：解除鎖定並將主指針 A 偏轉至<strong>綠區或黃區</strong>（避開紅區），持續監控感測器讀數與目視狀態。",
           modTitle: "📲 加入手機主畫面 (離線模式)",
           modBody: "<p style=\"margin-top:0;\">本工具內建離線快取引擎，加入手機主畫面後即使處於無訊號區域亦可全螢幕運作：</p><p><strong>iPhone / iPad (Safari)：</strong><br>點擊底部「分享」圖示 ➔ 選擇「加入主畫面」➔ 點擊右上角「新增」。</p><p style=\"margin-bottom:0;\"><strong>Android (Chrome)：</strong><br>點擊右上角「⋮」選單 ➔ 選擇「加到主畫面」或「安裝應用程式」。</p>"
@@ -1135,7 +1124,7 @@
           lblCarrier: "Heading H (Carrier Heading)",
           lblTelemetry: "SUMMARY & SAFE AZIMUTH SECTORS",
           tkTurret: "Pointer A / Vector V",
-          tkOffset: "Relative Offset (CCW is +)",
+          tkOffset: "Relative Offset (CCW from A is +)",
           lblGreenRange: "🟢 Green Safe Sector (0°~359°):",
           lblYellowRange: "🟡 Yellow Standby Sector (0°~359°):",
           statusGreen: "GREEN · SAFE TO OPERATE",
@@ -1150,7 +1139,7 @@
           hudCarrier: "H",
           proto1: "<strong>[Mode 1 Protocol]</strong>: Position primary axis to 6 o'clock, release locks, and align Pointer A into <strong>Green or Yellow zone</strong>. Do not hold in Red zone.",
           proto2Red: "<strong>[Mode 2 Warning — ABORT]</strong>: Currently in Red zone (or safe zone cannot be maintained). <strong>DO NOT load Stage 2!</strong> Revert to Mode 1 TYPE-A shelter.",
-          proto2Safe: "<strong>[Mode 2 Protocol]</strong>: Load Axis 2 only if Green/Yellow zone can be maintained (note CCW +110° to +150° Red wedge). Release locks and align to safe zone.",
+          proto2Safe: "<strong>[Mode 2 Protocol]</strong>: Load Axis 2 only if Green/Yellow zone can be maintained (note CCW +110° to +150° from Pointer A is Red wedge). Release locks and align to safe zone.",
           proto3: "<strong>[Mode 3 Protocol]</strong>: Release locks and align Pointer A into <strong>Green or Yellow zone</strong> (avoid Red zones). Maintain continuous sensor & visual monitoring.",
           modTitle: "📲 Add to Home Screen (Offline)",
           modBody: "<p style=\"margin-top:0;\">Built-in offline cache allows full-screen execution without network signal:</p><p><strong>iPhone / iPad (Safari):</strong><br>Tap Share icon ➔ \"Add to Home Screen\" ➔ Tap \"Add\".</p><p style=\"margin-bottom:0;\"><strong>Android (Chrome):</strong><br>Tap \"⋮\" menu ➔ \"Add to Home screen\" or \"Install app\".</p>"
@@ -1159,14 +1148,15 @@
 
       // =======================================================================
       // 2. Angular Geometry & Risk Sector Classification
+      //    Strictly anchored to Primary Pointer A (turretADeg), CCW is positive (+)
       // =======================================================================
       function norm360(deg) {
         return ((Math.round(Number(deg)) % 360) + 360) % 360;
       }
 
-      // Signed offset: CCW from Reference Vector V is positive (+), CW is negative (-)
-      function getSignedOffset(pointerADeg, vectorVDeg) {
-        var diff = (((vectorVDeg - pointerADeg + 180) % 360) + 360) % 360 - 180;
+      // Signed CCW angle from Primary Pointer A (turretADeg) to Vector V (vectorVDeg)
+      function getSignedOffset(turretADeg, vectorVDeg) {
+        var diff = (((turretADeg - vectorVDeg + 180) % 360) + 360) % 360 - 180;
         if (diff === -180) return 180;
         return diff;
       }
@@ -1186,7 +1176,7 @@
           if ((offset > -90 && offset < -30) || (offset > 30 && offset < 90)) return "red";
           return "yellow";
         } else {
-          // Mode 2 (TYPE-B asymmetric 7 zones, CCW positive)
+          // Mode 2 (TYPE-B asymmetric 7 zones, CCW from Pointer A is +)
           if (offset >= -30 && offset <= 30) return "green";
           if (offset > -90 && offset < -30) return "red";
           if (offset >= -180 && offset <= -90) return "yellow";
@@ -1197,9 +1187,10 @@
         }
       }
 
-      function offsetRangeToCompassText(vectorVDeg, minOff, maxOff) {
-        var startCompass = norm360(vectorVDeg - maxOff);
-        var endCompass = norm360(vectorVDeg - minOff);
+      // Compass azimuth range of Vector V relative to Pointer A (CCW from A is +)
+      function offsetRangeToCompassText(anchorADeg, minOff, maxOff) {
+        var startCompass = norm360(anchorADeg - maxOff);
+        var endCompass = norm360(anchorADeg - minOff);
         return pad3(startCompass) + " ~ " + pad3(endCompass);
       }
 
@@ -1218,7 +1209,7 @@
       }
 
       // =======================================================================
-      // 3. SVG Radar Dial Rendering
+      // 3. SVG Radar Dial Rendering (Risk Sectors Anchored to Pointer A, CCW +)
       // =======================================================================
       function buildTicks() {
         var tickLayer = document.getElementById("tickLayer");
@@ -1233,19 +1224,19 @@
           var y1 = r1 * Math.sin(rad);
           var x2 = r2 * Math.cos(rad);
           var y2 = r2 * Math.sin(rad);
-          html += "<line x1=\"" + x1.toFixed(1) + "\" y1=\"" + y1.toFixed(1) + "\" x2=\"" + x2.toFixed(1) + "\" y2=\"" + y2.toFixed(1) + "\" stroke=\"" + (isMajor ? "#23143E" : "#9E95B5") + "\" stroke-width=\"" + (isMajor ? 2 : 1) + "\" />";
+          html += "<line x1=\"" + x1.toFixed(1) + "\" y1=\"" + y1.toFixed(1) + "\" x2=\"" + x2.toFixed(1) + "\" y2=\"" + y2.toFixed(1) + "\" stroke=\"" + (isMajor ? "#18181B" : "#A1A1AA") + "\" stroke-width=\"" + (isMajor ? 2 : 1) + "\" />";
 
           if (isMajor) {
             var tr = 204;
             var tx = tr * Math.cos(rad);
             var ty = tr * Math.sin(rad);
             var label = d + "°";
-            var color = "#645B78";
+            var color = "#52525B";
             var weight = "700";
-            if (d === 0) { label = "N"; color = "#5A329E"; weight = "900"; }
-            else if (d === 90) { label = "E"; color = "#23143E"; weight = "800"; }
-            else if (d === 180) { label = "S"; color = "#23143E"; weight = "800"; }
-            else if (d === 270) { label = "W"; color = "#23143E"; weight = "800"; }
+            if (d === 0) { label = "N"; color = "#18181B"; weight = "900"; }
+            else if (d === 90) { label = "E"; color = "#18181B"; weight = "800"; }
+            else if (d === 180) { label = "S"; color = "#18181B"; weight = "800"; }
+            else if (d === 270) { label = "W"; color = "#18181B"; weight = "800"; }
             html += "<text x=\"" + tx.toFixed(1) + "\" y=\"" + (ty + 4).toFixed(1) + "\" text-anchor=\"middle\" fill=\"" + color + "\" font-size=\"11\" font-weight=\"" + weight + "\" font-family=\"monospace\">" + label + "</text>";
           }
         }
@@ -1255,7 +1246,8 @@
       function renderSectors() {
         var sectorLayer = document.getElementById("sectorLayer");
         if (!sectorLayer) return;
-        var s = state.stream;
+        // Anchor risk sectors to Primary Pointer A / Nacelle (state.turret), positive offset = CCW
+        var a = state.turret;
         var zones = state.mode === 2
           ? [
               { min: -30, max: 30, color: "rgba(18, 154, 88, 0.24)", stroke: "#129A58" },
@@ -1276,8 +1268,8 @@
         var html = "";
         for (var i = 0; i < zones.length; i++) {
           var z = zones[i];
-          var startCW = norm360(s - z.max);
-          var endCW = norm360(s - z.min);
+          var startCW = norm360(a - z.max);
+          var endCW = norm360(a - z.min);
           var d = createSectorPath(136, startCW, endCW);
           html += "<path d=\"" + d + "\" fill=\"" + z.color + "\" stroke=\"" + z.stroke + "\" stroke-width=\"1.2\" stroke-opacity=\"0.65\" />";
         }
@@ -1288,12 +1280,12 @@
 
         for (var j = 0; j < markers.length; j++) {
           var m = markers[j];
-          var angCW = norm360(s - m);
+          var angCW = norm360(a - m);
           var rad = ((angCW - 90) * Math.PI) / 180;
           var lx = 120 * Math.cos(rad);
           var ly = 120 * Math.sin(rad);
           var txt = m > 0 ? "+" + m + "°" : m + "°";
-          html += "<text x=\"" + lx.toFixed(1) + "\" y=\"" + (ly + 3).toFixed(1) + "\" text-anchor=\"middle\" fill=\"#23143E\" font-size=\"9\" font-weight=\"800\" font-family=\"monospace\">" + txt + "</text>";
+          html += "<text x=\"" + lx.toFixed(1) + "\" y=\"" + (ly + 3).toFixed(1) + "\" text-anchor=\"middle\" fill=\"#18181B\" font-size=\"9\" font-weight=\"800\" font-family=\"monospace\">" + txt + "</text>";
         }
 
         sectorLayer.innerHTML = html;
@@ -1402,35 +1394,35 @@
           statusSub.textContent = t.subPrefix + fmtSigned(offset) + " | " + t.zoneRed;
         }
 
-        // Bottom Summary Readouts & Safe Azimuth Ranges
+        // Bottom Summary Readouts & Safe Azimuth Ranges (Anchored to Pointer A, CCW +)
         document.getElementById("tvAngles").textContent = pad3(state.turret) + " / " + pad3(state.stream);
         document.getElementById("tvOffset").textContent = fmtSigned(offset);
         document.getElementById("tvOffset").style.color =
           zone === "green" ? "#129A58" : zone === "yellow" ? "#B45309" : "#DC2626";
 
-        var greenTxt = offsetRangeToCompassText(state.stream, -30, 30);
+        var greenTxt = offsetRangeToCompassText(state.turret, -30, 30);
         document.getElementById("valGreenRange").textContent = greenTxt;
 
         if (state.mode === 2) {
-          var y1 = offsetRangeToCompassText(state.stream, -180, -90);
-          var y2 = offsetRangeToCompassText(state.stream, 90, 110);
-          var y3 = offsetRangeToCompassText(state.stream, 150, 180);
+          var y1 = offsetRangeToCompassText(state.turret, -180, -90);
+          var y2 = offsetRangeToCompassText(state.turret, 90, 110);
+          var y3 = offsetRangeToCompassText(state.turret, 150, 180);
           document.getElementById("valYellowRange").textContent = y1 + " | " + y2 + " | " + y3;
         } else {
-          document.getElementById("valYellowRange").textContent = offsetRangeToCompassText(state.stream, 90, 270);
+          document.getElementById("valYellowRange").textContent = offsetRangeToCompassText(state.turret, 90, 270);
         }
 
         // Dynamic Protocol Guidance
         var protoEl = document.getElementById("protocolText");
         if (state.mode === 1) {
           protoEl.innerHTML = t.proto1;
-          protoEl.style.borderLeftColor = "#5A329E";
+          protoEl.style.borderLeftColor = "#18181B";
         } else if (state.mode === 2) {
           protoEl.innerHTML = zone === "red" ? t.proto2Red : t.proto2Safe;
           protoEl.style.borderLeftColor = zone === "red" ? "#DC2626" : "#D97706";
         } else {
           protoEl.innerHTML = t.proto3;
-          protoEl.style.borderLeftColor = "#5A329E";
+          protoEl.style.borderLeftColor = "#18181B";
         }
       }
 
@@ -1620,7 +1612,7 @@
       }
 
       // =======================================================================
-      // 7. Embedded PWA Icon, Manifest & Service Worker (Brand Palette)
+      // 7. Embedded PWA Icon, Manifest & Service Worker (Monochrome Palette)
       // =======================================================================
       function initPWA() {
         try {
@@ -1634,14 +1626,14 @@
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, 512, 512);
 
-          // 4-Segment Brand Top Bar
-          ctx.fillStyle = "#23143E"; ctx.fillRect(0, 0, 230, 24);
-          ctx.fillStyle = "#5A329E"; ctx.fillRect(230, 0, 128, 24);
-          ctx.fillStyle = "#A385E0"; ctx.fillRect(358, 0, 102, 24);
-          ctx.fillStyle = "#129A58"; ctx.fillRect(460, 0, 52, 24);
+          // 4-Segment Monochrome Top Bar
+          ctx.fillStyle = "#18181B"; ctx.fillRect(0, 0, 230, 24);
+          ctx.fillStyle = "#52525B"; ctx.fillRect(230, 0, 128, 24);
+          ctx.fillStyle = "#A1A1AA"; ctx.fillRect(358, 0, 102, 24);
+          ctx.fillStyle = "#D4D4D8"; ctx.fillRect(460, 0, 52, 24);
 
-          // Deep Plum Compass Ring
-          ctx.strokeStyle = "#23143E";
+          // Charcoal Compass Ring
+          ctx.strokeStyle = "#18181B";
           ctx.lineWidth = 18;
           ctx.beginPath();
           ctx.arc(256, 266, 185, 0, Math.PI * 2);
@@ -1655,16 +1647,16 @@
           ctx.closePath();
           ctx.fill();
 
-          // Soft Lavender Crosshairs
-          ctx.strokeStyle = "#A385E0";
+          // Neutral Gray Crosshairs
+          ctx.strokeStyle = "#A1A1AA";
           ctx.lineWidth = 4;
           ctx.beginPath();
           ctx.moveTo(256, 62); ctx.lineTo(256, 470);
           ctx.moveTo(52, 266); ctx.lineTo(460, 266);
           ctx.stroke();
 
-          // Royal Purple Pointer Diamond
-          ctx.fillStyle = "#5A329E";
+          // Charcoal Pointer Diamond
+          ctx.fillStyle = "#18181B";
           ctx.beginPath();
           ctx.moveTo(256, 122);
           ctx.lineTo(292, 266);
@@ -1696,7 +1688,7 @@
           if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
 
           if ("serviceWorker" in navigator && location.protocol && location.protocol.indexOf("http") === 0) {
-            var swCode = "var CACHE='vector-dial-v6';self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(['./']);}));self.skipWaiting();});self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request);}));});";
+            var swCode = "var CACHE='vector-dial-v8';self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(['./']);}));self.skipWaiting();});self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request);}));});";
             var swBlob = new Blob([swCode], { type: "application/javascript" });
             navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function () {});
           }
